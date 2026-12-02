@@ -1,0 +1,201 @@
+# Eigen quizvragen (geen overgenomen examenvragen). Correcte antwoorden: nulgebaseerde index.
+quizzes:
+  - stepId: m1-quiz
+    passPercent: 70
+    questions:
+      - id: m1q1
+        prompt: Welk protocol zet een domeinnaam om in een IP-adres?
+        options: [DHCP, DNS, ARP, SMTP]
+        correct: 1
+        explanation: DNS (Domain Name System) vertaalt namen naar IP-adressen. DHCP deelt adressen uit, ARP koppelt IP aan MAC binnen een netwerk.
+        skills: [networking]
+      - id: m1q2
+        prompt: Welke poort gebruikt HTTPS standaard?
+        options: ["80", "22", "443", "8080"]
+        correct: 2
+        explanation: HTTPS gebruikt standaard TCP-poort 443. Poort 80 is HTTP en 22 is SSH.
+        skills: [networking]
+      - id: m1q3
+        prompt: Wat biedt TLS bij een HTTPS-verbinding?
+        options:
+          - Vertrouwelijkheid en integriteit van het verkeer, plus authenticatie van de server via een certificaat
+          - Anonimiteit van de client ten opzichte van de server
+          - Garantie dat de servercode geen kwetsbaarheden bevat
+          - Compressie van alle webpagina's
+        correct: 0
+        explanation: TLS versleutelt en beschermt verkeer tegen wijziging en laat de client de server controleren met een certificaat. Het zegt niets over de kwaliteit van de servercode.
+        skills: [crypto-tls]
+      - id: m1q4
+        prompt: Hoe sla je wachtwoorden het best op?
+        options:
+          - Als SHA-256 zonder salt
+          - Versleuteld met AES, met de sleutel in de broncode
+          - Als Base64
+          - Met een traag, gezouten algoritme voor wachtwoorden zoals Argon2, bcrypt of PBKDF2
+        correct: 3
+        explanation: Wachtwoorden hash je met een bewust traag algoritme en een unieke salt. Snelle hashes zonder salt zijn te kraken met rainbow tables of brute force, en Base64 is geen beveiliging.
+        skills: [crypto-tls, authn-authz]
+      - id: m1q5
+        prompt: Wat doet "chmod 600 bestand" op Linux?
+        options:
+          - Lezen en schrijven voor de eigenaar, geen toegang voor anderen
+          - Alleen lezen voor iedereen
+          - Uitvoeren voor de groep
+          - Lezen en schrijven voor iedereen
+        correct: 0
+        explanation: 600 betekent rw voor de eigenaar (6) en geen rechten voor groep (0) en anderen (0).
+        skills: [linux]
+      - id: m1q6
+        prompt: Wat is het verschil tussen authenticatie en autorisatie?
+        options:
+          - Het zijn twee woorden voor hetzelfde
+          - Authenticatie bepaalt wat je mag doen, autorisatie wie je bent
+          - Authenticatie stelt vast wie je bent, autorisatie bepaalt wat je mag doen
+          - Authenticatie gebeurt alleen met wachtwoorden
+        correct: 2
+        explanation: Eerst stel je de identiteit vast (authenticatie), daarna beslis je welke toegang die identiteit krijgt (autorisatie).
+        skills: [authn-authz]
+      - id: m1q7
+        prompt: Welk veld in een TLS-certificaat bevat de hostnamen waarvoor het geldt?
+        options: [Serial Number, Subject Alternative Name (SAN), Key Usage, Signature Algorithm]
+        correct: 1
+        explanation: Moderne clients controleren de hostnaam tegen de Subject Alternative Name-lijst. Het veld Common Name wordt niet meer vertrouwd voor hostnaamcontrole.
+        skills: [crypto-tls]
+
+  - stepId: m2-quiz
+    passPercent: 70
+    questions:
+      - id: m2q1
+        prompt: Wat is de meest betrouwbare verdediging tegen SQL injection?
+        options:
+          - Aanhalingstekens in de invoer zelf verwijderen
+          - Geparametriseerde queries
+          - Alleen validatie in JavaScript aan de clientzijde
+          - Een lijst met verboden SQL-woorden
+        correct: 1
+        explanation: Met parameters blijft invoer data en wordt het nooit SQL-code. Zelf escapen, blacklists en client-side validatie zijn te omzeilen.
+        skills: [sql-injection]
+      - id: m2q2
+        prompt: Wat kenmerkt stored XSS?
+        options:
+          - Het script zit alleen in de URL en wordt niet opgeslagen
+          - Het script wordt op de server opgeslagen en later uitgevoerd in de browser van andere gebruikers
+          - Het script draait alleen in de browser van de aanvaller
+          - Het script wordt via een databasefout geactiveerd
+        correct: 1
+        explanation: Bij stored XSS bewaart de applicatie de schadelijke invoer (bijvoorbeeld een reactie) en serveert die later aan andere gebruikers.
+        skills: [xss]
+      - id: m2q3
+        prompt: Welke maatregel beschermt tegen CSRF?
+        options:
+          - Anti-forgery tokens, aangevuld met SameSite-cookies
+          - Alleen HTTPS gebruiken
+          - Langere sessie-ID's
+          - Wachtwoorden vaker laten wijzigen
+        correct: 0
+        explanation: CSRF misbruikt dat de browser cookies automatisch meestuurt. Een per-sessie token dat de aanvaller niet kent en SameSite-cookies verhinderen dat.
+        skills: [csrf]
+      - id: m2q4
+        prompt: Wat is een IDOR-kwetsbaarheid?
+        options:
+          - Een gebruiker kan andermans object bereiken door een identifier te wijzigen, omdat de server het eigenaarschap niet controleert
+          - Een database die geen index heeft
+          - Een fout in het TLS-certificaat
+          - Een wachtwoord dat te kort is
+        correct: 0
+        explanation: IDOR is een vorm van kapotte toegangscontrole. De server moet bij elk verzoek controleren of de gebruiker bij dat object mag.
+        skills: [access-control]
+      - id: m2q5
+        prompt: Welke fout bij JWT-validatie is klassiek en gevaarlijk?
+        options:
+          - Het token laten vervallen
+          - De handtekening niet verifiëren of tokens met alg "none" accepteren
+          - Een korte levensduur kiezen
+          - Het token in een Authorization-header sturen
+        correct: 1
+        explanation: Zonder geverifieerde handtekening kan iedereen zelf claims verzinnen. Valideer ook issuer, audience en vervaldatum en leg het toegestane algoritme vast.
+        skills: [jwt]
+      - id: m2q6
+        prompt: Waarvoor dient de state-parameter in OAuth 2.0?
+        options:
+          - Om het access token te versleutelen
+          - Om het aantal toegestane scopes te beperken
+          - Om het antwoord te koppelen aan het oorspronkelijke verzoek en CSRF op de redirect te voorkomen
+          - Om de gebruiker sneller in te laten loggen
+        correct: 2
+        explanation: De client maakt een onvoorspelbare waarde, bewaart die en vergelijkt hem bij de redirect. Zo accepteer je geen autorisatiecode die een aanvaller opdringt.
+        skills: [oauth-oidc]
+      - id: m2q7
+        prompt: Wat doet de HttpOnly-vlag op een cookie?
+        options:
+          - Het cookie wordt alleen over HTTPS verstuurd
+          - Het cookie wordt niet naar andere sites gestuurd
+          - Het cookie vervalt na één verzoek
+          - JavaScript kan het cookie niet lezen
+        correct: 3
+        explanation: HttpOnly houdt het cookie buiten bereik van document.cookie, wat de schade van XSS beperkt. Secure en SameSite regelen andere dingen.
+        skills: [xss, authn-authz]
+
+  - stepId: m3-quiz
+    passPercent: 70
+    questions:
+      - id: m3q1
+        prompt: Welke EF Core-aanroep is veilig tegen SQL injection?
+        options:
+          - "context.Users.FromSqlRaw($\"SELECT * FROM Users WHERE Name = '{name}'\")"
+          - "context.Users.FromSql($\"SELECT * FROM Users WHERE Name = {name}\")"
+          - "context.Users.FromSqlRaw(\"SELECT * FROM Users WHERE Name = '\" + name + \"'\")"
+          - "context.Users.FromSqlRaw(string.Format(\"SELECT * FROM Users WHERE Name = '{0}'\", name))"
+        correct: 1
+        explanation: FromSql met een geïnterpoleerde string maakt van elke waarde een parameter. Bij FromSqlRaw plak je zelf tekst aan elkaar en blijft de invoer in de SQL-tekst zitten.
+        skills: [secure-csharp, sql-injection]
+      - id: m3q2
+        prompt: Je bindt een request rechtstreeks aan een entiteit met een veld IsAdmin. Welk probleem is dat en wat is de oplossing?
+        options:
+          - Over-posting; gebruik een DTO of view model met alleen de toegestane velden
+          - SQL injection; gebruik een stored procedure
+          - Clickjacking; voeg een X-Frame-Options-header toe
+          - Path traversal; normaliseer de bestandspaden
+        correct: 0
+        explanation: Een aanvaller kan extra velden meesturen. Beperk wat gebonden mag worden tot een expliciet model.
+        skills: [secure-csharp]
+      - id: m3q3
+        prompt: Waar bewaar je een geheim zoals een API-sleutel tijdens lokale ontwikkeling van een ASP.NET Core-app?
+        options:
+          - In appsettings.json, ingecheckt in Git
+          - In een constante in de code
+          - In de user secrets van de Secret Manager, buiten de repository
+          - In een commentaar naast de code
+        correct: 2
+        explanation: User secrets staan in je gebruikersprofiel, niet in de repository. In productie gebruik je een kluis zoals Azure Key Vault met een managed identity.
+        skills: [secure-csharp]
+      - id: m3q4
+        prompt: Waarvoor gebruik je resource-based authorization in ASP.NET Core?
+        options:
+          - Om te beslissen of een gebruiker ingelogd is
+          - Om toegang te beslissen op basis van het specifieke object, zoals de eigenaar van een document
+          - Om CORS in te stellen
+          - Om wachtwoorden te hashen
+        correct: 1
+        explanation: Een rol of policy zegt iets over de gebruiker. Voor beslissingen per object roep je IAuthorizationService aan met die resource.
+        skills: [authn-authz, secure-csharp]
+      - id: m3q5
+        prompt: Hoe slaat ASP.NET Core Identity wachtwoorden standaard op?
+        options:
+          - Als platte tekst
+          - Als MD5-hash
+          - Versleuteld met een vaste sleutel
+          - Als gezouten hash met een traag key-derivation-algoritme (PBKDF2)
+        correct: 3
+        explanation: De standaard IPasswordHasher gebruikt PBKDF2 met een willekeurige salt en veel iteraties, en slaat de parameters mee op zodat ze later kunnen worden opgehoogd.
+        skills: [authn-authz, secure-csharp]
+      - id: m3q6
+        prompt: Welk commando toont NuGet-pakketten met bekende kwetsbaarheden, inclusief afhankelijkheden van afhankelijkheden?
+        options:
+          - dotnet restore --verbosity detailed
+          - dotnet list package --outdated
+          - dotnet list package --vulnerable --include-transitive
+          - dotnet build --no-incremental
+        correct: 2
+        explanation: Met --vulnerable controleert dotnet de pakketten tegen bekende advisories. --include-transitive neemt ook indirecte pakketten mee, waar veel problemen zitten.
+        skills: [secure-csharp, devsecops]

@@ -1,4 +1,5 @@
 using CyberAcademy.Application;
+using CyberAcademy.Infrastructure;
 using CyberAcademy.Web.Components;
 using Serilog;
 
@@ -10,13 +11,16 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
+    // preserveStaticLogger: several hosts can live in one process (integration tests).
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)
-        .WriteTo.Console());
+        .WriteTo.Console(), preserveStaticLogger: true);
 
     builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+    builder.Services.AddAcademy(builder.Configuration);
 
     var app = builder.Build();
+    await app.Services.InitializeAcademyAsync();
 
     if (!app.Environment.IsDevelopment())
     {

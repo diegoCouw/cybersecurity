@@ -1,0 +1,56 @@
+@page "/agenda"
+@using CyberAcademy.Application.Agenda
+@inject AgendaService AgendaSvc
+
+<PageTitle>Agenda</PageTitle>
+
+<h1>Agenda</h1>
+<p class="muted">
+    Alleen-lezen weergave van <code>agenda.md</code>. Je plant sessies door daar de kolom Gepland in te vullen
+    (of door het mij te vragen) en rondt ze af in de kolom Gedaan. 🔔 markeert een signaalmoment, zie docs/aandachtspunten.md.
+</p>
+
+@if (sessions is null)
+{
+    <p>Laden...</p>
+}
+else if (sessions.Count == 0)
+{
+    <p>Geen sessies gevonden. Controleer of agenda.md bereikbaar is.</p>
+}
+else
+{
+    <p><strong>Deze week:</strong> @goal!.DoneThisWeek van @goal.Target sessies gedaan, @goal.PlannedThisWeek nog gepland.</p>
+    @foreach (var group in sessions.GroupBy(s => s.Module))
+    {
+        <section class="card">
+            <h2>@group.Key <span class="muted">(@group.Count(s => s.State == SessionState.Done) / @group.Count())</span></h2>
+            <table class="table">
+                <thead><tr><th>ID</th><th>Wk</th><th>Wat te doen</th><th>Gepland</th><th>Gedaan</th></tr></thead>
+                <tbody>
+                @foreach (var s in group)
+                {
+                    <tr class="state-@s.State.ToString().ToLowerInvariant()" @key="s.Id">
+                        <td>@s.Id</td>
+                        <td>@s.Week</td>
+                        <td>@s.Goal</td>
+                        <td>@(s.Planned?.ToString("yyyy-MM-dd") ?? "")</td>
+                        <td>@(s.Done?.ToString("yyyy-MM-dd") ?? "")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </section>
+    }
+}
+
+@code {
+    private IReadOnlyList<AgendaSession>? sessions;
+    private WeeklyGoal? goal;
+
+    protected override async Task OnInitializedAsync()
+    {
+        sessions = await AgendaSvc.GetSessionsAsync();
+        goal = await AgendaSvc.GetWeeklyGoalAsync();
+    }
+}

@@ -1,6 +1,6 @@
 # Fase 2: Implementatieplan
 
-**Status:** voorstel. Niets hiervan wordt gebouwd voor jij fase 1 goedkeurt.
+**Status:** fase 3 is gebouwd en groen in CI (2026-12-02). Fase 4 t/m 6 volgen na jouw feedback.
 
 Uitgangspunt: kleine stappen die elk apart te testen zijn. Het leertraject start **niet** pas als de app klaar is: de agenda en Markdown-bestanden werken vanaf dag 1.
 
@@ -18,7 +18,9 @@ Beslist: Blazor Web App, .NET 10, SQLite, geen login, code in `src/`. Omdat je A
 | 3.6 | Quizmodule (meerkeuze, uitleg pas na antwoord) | Unit-tests |
 | 3.7 | Dashboard: level, XP, volgend level, voortgang per module, aanbevolen stap | Visuele controle + integratietest |
 | 3.8 | Agenda-weergave van sessies met planning | Integratietest |
-| 3.9 | Import van het logboek/resultaten uit Markdown | Test met voorbeeldbestand |
+| 3.9 | Import van het logboek/resultaten uit Markdown | **Nog niet gebouwd**: uitgesteld naar fase 4 |
+
+Gebouwd in fase 3: 3.1 t/m 3.8. Bij 3.8 is de agenda alleen-lezen; plannen blijft in `agenda.md`. Het schema gebruikt `EnsureCreated`; migraties volgen zodra het schema stabiel is.
 
 ## Fase 4: Eerste modules en labs
 

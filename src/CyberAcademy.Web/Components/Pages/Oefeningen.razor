@@ -1,0 +1,56 @@
+@page "/oefeningen"
+@using CyberAcademy.Application.Abstractions
+@using CyberAcademy.Domain
+@inject ICatalogRepository CatalogRepo
+@inject IProgressRepository ProgressRepo
+
+<PageTitle>Oefeningen</PageTitle>
+
+<h1>Oefeningen</h1>
+<p class="muted">Eigen quizzen van de Academy. Labs en code-opdrachten volgen in fase 4.</p>
+
+@if (items is null)
+{
+    <p>Laden...</p>
+}
+else if (items.Count == 0)
+{
+    <p>Nog geen oefeningen.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var (step, progress) in items)
+        {
+            <article class="card">
+                <div class="card-head">
+                    <span class="badge">@step.Kind</span>
+                    <span class="status status-@((progress?.Status ?? ProgressStatus.NotStarted).ToString().ToLowerInvariant())">@(progress is null ? "Niet gestart" : progress.Status switch { ProgressStatus.Completed => "Voltooid", ProgressStatus.InProgress => "Bezig", _ => "Niet gestart" })</span>
+                </div>
+                <h2>@step.Title</h2>
+                <p>@step.Description</p>
+                <p class="meta">@step.Difficulty · ≈ @step.EstimatedMinutes min · tot @step.Xp XP@(progress?.Score is { } score ? $" · beste score {score}%" : "")</p>
+                <div class="actions">
+                    @if (step.Kind == StepKind.Quiz)
+                    {
+                        <a class="btn primary" href="/quiz/@step.Id">@(progress is null ? "Start" : "Opnieuw proberen")</a>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@code {
+    private List<(ModuleStep Step, UserProgress? Progress)>? items;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var steps = await CatalogRepo.GetStepsAsync();
+        var progress = await ProgressRepo.GetAllAsync();
+        items = steps
+            .Where(s => s.Kind != StepKind.External)
+            .Select(s => (s, progress.GetValueOrDefault(s.Id)))
+            .ToList();
+    }
+}

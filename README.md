@@ -2,7 +2,7 @@
 
 Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps / Cloud Security Engineer (Azure), met Microsoft-certificeringen als ruggengraat.
 
-**Status:** Fase 1 (analyse + plan) opgeleverd; beslissingen genomen; wacht op jouw eindgoedkeuring voor start van fase 3. Nog geen code.
+**Status:** Fase 1 klaar. Fase 3 (MVP) gebouwd en groen in CI; wacht op jouw review en feedback. Fase 4 (modules en labs) is de volgende stap.
 **Laatst bijgewerkt:** 2026-12-02
 
 ## Waar staat wat
@@ -19,7 +19,8 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 | `logboek/` | Wat je wanneer deed (per maand) |
 | `resultaten/` | Scores van quizzen, labs, proefexamens |
 | `werkpunten.md` | Zwakke punten en wat je eraan doet |
-| `src/` | Code van de Academy (vanaf fase 3) |
+| `src/`, `tests/` | Code van de Academy (.NET 10, Blazor) en tests |
+| `.github/workflows/ci.yml` | Bouwt, test en scant op kwetsbare pakketten bij elke push |
 
 ## Werkwijze
 
@@ -33,3 +34,33 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 - Offensieve oefeningen alleen in labs van de platformen of in een lokale, geïsoleerde testomgeving.
 - Geen auteursrechtelijk beschermde cursusinhoud kopiëren: alleen links, eigen samenvattingen en eigen oefeningen.
 - Interne badges en platformcertificaten zijn nooit officiële Microsoft-certificaten.
+
+## De Academy starten (lokaal)
+
+Vereist: .NET 10 SDK.
+
+```
+git pull
+dotnet run --project src/CyberAcademy.Web --launch-profile http
+```
+
+Open daarna http://localhost:5080. De database (`academy.db`, SQLite) wordt naast de uitvoering aangemaakt en staat niet in Git.
+Verwijder `academy.db` als het schema in een nieuwe versie verandert; migraties volgen zodra het schema stabiel is.
+
+Tests: `dotnet test CyberAcademy.slnx`.
+
+## Wat de MVP kan (fase 3)
+
+- **Dashboard** met level, XP, weekstreak, voortgang per module, skills, certificeringsvoortgang, recente prestaties, aanbevolen stap en weekdoel.
+- **Catalogus** van externe opleidingen met filter, link naar de originele site en handmatige voortgang (Start, Markeer als voltooid).
+- **Oefeningen**: drie quizzen (Fundamentals, Web security, Secure C#). Antwoorden en uitleg zie je pas na het insturen.
+- **Agenda**: alleen-lezen weergave van `agenda.md`.
+- **XP**: gevalideerd werk (quiz) telt volledig, handmatig afgevinkte externe cursussen leveren 25%. XP wordt afgeleid van de voortgang, dus terugzetten kost XP en afvinken herhalen levert niets op.
+
+## Bekende beperkingen
+
+- De knoppen en de quiz zijn nog niet in een echte browser getest: de CI test de pagina's en services, maar niet het klikken. Meld wat niet werkt.
+- Geen aparte skill tree met voorkennis, geen labs, geen code-opdrachten: fase 4.
+- Schema via `EnsureCreated`, geen migraties.
+- Duur van externe cursussen is een eigen schatting.
+- Microsoft Learn Catalog API-koppeling en examensimulaties: fase 5.

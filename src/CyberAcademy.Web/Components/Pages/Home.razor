@@ -1,6 +1,149 @@
 @page "/"
+@using CyberAcademy.Application.Dashboard
+@using CyberAcademy.Domain
+@inject DashboardService DashboardSvc
 
-<PageTitle>Cyber Academy</PageTitle>
+<PageTitle>Dashboard</PageTitle>
 
-<h1>Cyber Academy</h1>
-<p>Skelet staat. Dashboard volgt in stap 3.7.</p>
+@if (model is null)
+{
+    <p>Laden...</p>
+}
+else
+{
+    <section class="hero">
+        <div>
+            <p class="muted">Huidig level</p>
+            <h1>Level @model.Level.Current.Level: @model.Level.Current.Name</h1>
+            <p><strong>@model.TotalXp XP</strong>
+                @if (model.Level.Next is { } next)
+                {
+                    <span class="muted"> · nog @(next.MinXp - model.TotalXp) XP tot level @next.Level (@next.Name)</span>
+                }
+                else
+                {
+                    <span class="muted"> · hoogste level bereikt</span>
+                }
+            </p>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Percent(model.Level.Progress)">
+                <div class="bar-fill" style="width:@Percent(model.Level.Progress)%"></div>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">@model.WeeklyStreak</span><span class="muted">weken streak</span></div>
+            <div class="stat"><span class="stat-value">@model.CompletedModules / @model.TotalModules</span><span class="muted">modules voltooid</span></div>
+            <div class="stat"><span class="stat-value">@model.WeeklyGoal.DoneThisWeek / @model.WeeklyGoal.Target</span><span class="muted">sessies deze week</span></div>
+        </div>
+    </section>
+
+    <div class="grid two">
+        <section class="card">
+            <h2>Volgende aanbevolen stap</h2>
+            @if (model.Recommended is { } rec)
+            {
+                <p><strong>@rec.Step.Title</strong></p>
+                <p class="meta">@rec.ModuleTitle · @rec.Reason</p>
+                @if (rec.Step.Kind == StepKind.Quiz)
+                {
+                    <a class="btn primary" href="/quiz/@rec.Step.Id">Start de quiz</a>
+                }
+                else
+                {
+                    <a class="btn primary" href="/catalogus">Naar de catalogus</a>
+                }
+            }
+            else
+            {
+                <p>Alles voltooid. Sterk werk.</p>
+            }
+        </section>
+
+        <section class="card">
+            <h2>Volgende sessie</h2>
+            @if (model.NextSession is { } session)
+            {
+                <p><strong>@session.Id</strong> · week @session.Week</p>
+                <p>@session.Goal</p>
+                <p class="meta">@(session.Planned is { } d ? $"Gepland op {d:yyyy-MM-dd}" : "Nog niet ingepland")</p>
+            }
+            else
+            {
+                <p class="muted">Geen open sessies gevonden in agenda.md.</p>
+            }
+            <a class="btn" href="/agenda">Hele agenda</a>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>Voortgang per module</h2>
+        @foreach (var m in model.Modules)
+        {
+            <div class="row">
+                <span>@m.Title</span>
+                <span class="muted">@m.Completed / @m.Total</span>
+            </div>
+            <div class="bar small"><div class="bar-fill" style="width:@Percent(m.Fraction)%"></div></div>
+        }
+    </section>
+
+    <section class="card">
+        <h2>Skills</h2>
+        <div class="skills">
+            @foreach (var s in model.Skills)
+            {
+                <div class="skill" title="@s.Completed van @s.Total onderdelen voltooid">
+                    <span>@s.Name</span>
+                    <div class="bar small"><div class="bar-fill" style="width:@Percent(s.Fraction)%"></div></div>
+                </div>
+            }
+        </div>
+        <p class="meta">Een eenvoudig overzicht. De echte skill tree met voorkennis volgt in een latere stap.</p>
+    </section>
+
+    <div class="grid two">
+        <section class="card">
+            <h2>Certificeringsvoortgang</h2>
+            <p class="meta">
+                Dit is jouw eigen registratie. De Academy reikt geen certificaten uit; officiële Microsoft-certificeringen
+                behaal je via een examen bij Microsoft en Pearson VUE.
+            </p>
+            @foreach (var c in model.Certifications)
+            {
+                <div class="row">
+                    <span><strong>@c.Code</strong> <span class="muted">@c.StepTitle</span></span>
+                    <span class="status status-@c.Status.ToString().ToLowerInvariant()">@StatusLabel(c.Status)</span>
+                </div>
+            }
+        </section>
+
+        <section class="card">
+            <h2>Recente prestaties</h2>
+            @if (model.Recent.Count == 0)
+            {
+                <p class="muted">Nog niets voltooid. Begin met de aanbevolen stap.</p>
+            }
+            @foreach (var r in model.Recent)
+            {
+                <div class="row">
+                    <span>@r.Title</span>
+                    <span class="muted">+@r.Xp XP · @r.CompletedAt.ToString("yyyy-MM-dd")</span>
+                </div>
+            }
+        </section>
+    </div>
+}
+
+@code {
+    private DashboardModel? model;
+
+    protected override async Task OnInitializedAsync() => model = await DashboardSvc.GetAsync();
+
+    private static int Percent(double fraction) => (int)Math.Round(Math.Clamp(fraction, 0, 1) * 100);
+
+    private static string StatusLabel(ProgressStatus s) => s switch
+    {
+        ProgressStatus.NotStarted => "Niet gestart",
+        ProgressStatus.InProgress => "Bezig",
+        _ => "Voltooid",
+    };
+}

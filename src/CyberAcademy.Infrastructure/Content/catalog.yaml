@@ -1,0 +1,418 @@
+# Catalogus van externe opleidingen. Alleen verwijzingen en eigen korte beschrijvingen;
+# geen overgenomen cursusinhoud. "minutes" is een eigen schatting, geen officieel cijfer.
+# URLs: alleen pagina's waarvan het bestaan gecontroleerd is. Exacte Microsoft Learn-modules
+# volgen via de Learn Catalog API (stap 5.2).
+
+skills:
+  - { id: networking, name: Networking }
+  - { id: linux, name: Linux }
+  - { id: windows-security, name: Windows security }
+  - { id: crypto-tls, name: Cryptografie en TLS }
+  - { id: authn-authz, name: Authenticatie en autorisatie }
+  - { id: owasp-top10, name: OWASP Top 10 }
+  - { id: sql-injection, name: SQL injection }
+  - { id: xss, name: Cross-site scripting }
+  - { id: csrf, name: CSRF }
+  - { id: access-control, name: Access control }
+  - { id: jwt, name: JWT-beveiliging }
+  - { id: oauth-oidc, name: OAuth 2.0 en OpenID Connect }
+  - { id: api-security, name: API security }
+  - { id: secure-csharp, name: Secure coding in C# }
+  - { id: asvs, name: OWASP ASVS }
+  - { id: azure-basics, name: Azure basis }
+  - { id: entra-id, name: Microsoft Entra ID }
+  - { id: azure-security, name: Azure security }
+  - { id: sentinel-defender, name: Defender en Sentinel }
+  - { id: devsecops, name: DevSecOps }
+  - { id: security-fundamentals, name: Security fundamentals }
+
+modules:
+  - id: m0-start
+    title: Start
+    order: 0
+    goal: Accounts en omgeving klaarzetten en een eerste gevoel voor de platformen krijgen.
+    steps:
+      - id: m0-thm-free-rooms
+        kind: External
+        platform: TryHackMe
+        title: TryHackMe gratis rooms
+        description: Verken de gratis rooms om te zien hoe de labs werken.
+        topic: Kennismaking
+        difficulty: Beginner
+        minutes: 120
+        url: https://tryhackme.com/free-rooms
+        syncMode: Manual
+        xp: 25
+        skills: [security-fundamentals]
+      - id: m0-htb-academy
+        kind: External
+        platform: HackTheBoxAcademy
+        title: HTB Academy catalogus (gratis Tier 0-modules)
+        description: Bekijk de modulecatalogus en kies eventueel een gratis fundamentele module.
+        topic: Kennismaking
+        difficulty: Beginner
+        minutes: 60
+        url: https://academy.hackthebox.com/catalogue
+        syncMode: Manual
+        xp: 25
+        skills: [security-fundamentals]
+
+  - id: m1-fundamentals
+    title: Cybersecurity Fundamentals
+    order: 1
+    goal: Netwerk, Linux, Windows, cryptografie en TLS begrijpen als basis voor alles hierna.
+    steps:
+      - id: m1-thm-presecurity
+        kind: External
+        platform: TryHackMe
+        title: Pre Security (learning path)
+        description: Netwerken, het web, veelvoorkomende aanvallen, Linux en basisbegrippen.
+        topic: Fundamentals
+        difficulty: Beginner
+        minutes: 1500
+        url: https://tryhackme.com/path/outline/presecurity
+        syncMode: Manual
+        xp: 300
+        skills: [networking, linux, windows-security, security-fundamentals]
+      - id: m1-owasp-cheatsheets
+        kind: External
+        platform: Other
+        title: OWASP Cheat Sheet Series (cryptografie en wachtwoorden)
+        description: Compacte best practices als naslag bij cryptografie en wachtwoordopslag.
+        topic: Cryptografie
+        difficulty: Beginner
+        minutes: 90
+        url: https://cheatsheetseries.owasp.org/
+        syncMode: Manual
+        xp: 50
+        skills: [crypto-tls, authn-authz]
+      - id: m1-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Fundamentals
+        description: Zeven vragen over netwerken, TLS, wachtwoorden en rechten. Antwoorden en uitleg zie je pas na het insturen.
+        topic: Fundamentals
+        difficulty: Beginner
+        minutes: 20
+        xp: 100
+        skills: [networking, crypto-tls, authn-authz, linux]
+
+  - id: sc900
+    title: SC-900 Security, Compliance and Identity Fundamentals
+    order: 2
+    goal: Overzicht van het Microsoft-securityecosysteem en eerste certificering.
+    steps:
+      - id: sc900-exam-page
+        kind: External
+        platform: MicrosoftLearn
+        title: SC-900 examenpagina en studiegids
+        description: Officiële examenpagina met skills measured en voorbereidingsmateriaal.
+        topic: Microsoft Security
+        difficulty: Beginner
+        minutes: 1200
+        url: https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-900/
+        certification: SC-900
+        syncMode: CertificateRegistration
+        xp: 250
+        skills: [security-fundamentals, entra-id]
+
+  - id: m2-web-security
+    title: Web Application Security
+    order: 3
+    goal: Kwetsbaarheden herkennen en uitbuiten in veilige labs, en weten hoe je ze voorkomt.
+    steps:
+      - id: m2-ps-getting-started
+        kind: External
+        platform: PortSwigger
+        title: Web Security Academy, aan de slag
+        description: Introductie en leerpaden van de gratis Web Security Academy.
+        topic: Web security
+        difficulty: Beginner
+        minutes: 90
+        url: https://portswigger.net/web-security/getting-started
+        syncMode: Manual
+        xp: 25
+        skills: [owasp-top10]
+      - id: m2-ps-sqli
+        kind: External
+        platform: PortSwigger
+        title: SQL injection
+        description: Theorie en labs over SQL injection.
+        topic: SQL injection
+        difficulty: Intermediate
+        minutes: 480
+        url: https://portswigger.net/web-security/sql-injection
+        syncMode: Manual
+        xp: 150
+        skills: [sql-injection, owasp-top10]
+      - id: m2-ps-xss
+        kind: External
+        platform: PortSwigger
+        title: Cross-site scripting
+        description: Reflected, stored en DOM-based XSS met labs.
+        topic: XSS
+        difficulty: Intermediate
+        minutes: 480
+        url: https://portswigger.net/web-security/cross-site-scripting
+        syncMode: Manual
+        xp: 150
+        skills: [xss, owasp-top10]
+      - id: m2-ps-csrf
+        kind: External
+        platform: PortSwigger
+        title: CSRF
+        description: Cross-site request forgery en verdediging.
+        topic: CSRF
+        difficulty: Intermediate
+        minutes: 240
+        url: https://portswigger.net/web-security/csrf
+        syncMode: Manual
+        xp: 100
+        skills: [csrf]
+      - id: m2-ps-authentication
+        kind: External
+        platform: PortSwigger
+        title: Authentication vulnerabilities
+        description: Zwakke plekken in aanmeldflows.
+        topic: Authenticatie
+        difficulty: Intermediate
+        minutes: 360
+        url: https://portswigger.net/web-security/authentication
+        syncMode: Manual
+        xp: 120
+        skills: [authn-authz]
+      - id: m2-ps-access-control
+        kind: External
+        platform: PortSwigger
+        title: Access control en IDOR
+        description: Toegangscontrole en onveilige directe objectverwijzingen.
+        topic: Access control
+        difficulty: Intermediate
+        minutes: 300
+        url: https://portswigger.net/web-security/access-control
+        syncMode: Manual
+        xp: 120
+        skills: [access-control]
+      - id: m2-ps-jwt
+        kind: External
+        platform: PortSwigger
+        title: JWT-aanvallen
+        description: Fouten in JWT-validatie herkennen.
+        topic: JWT
+        difficulty: Intermediate
+        minutes: 300
+        url: https://portswigger.net/web-security/jwt
+        syncMode: Manual
+        xp: 120
+        skills: [jwt, authn-authz]
+      - id: m2-ps-oauth
+        kind: External
+        platform: PortSwigger
+        title: OAuth 2.0-authenticatie
+        description: Aanvallen op OAuth- en OpenID Connect-flows.
+        topic: OAuth
+        difficulty: Advanced
+        minutes: 300
+        url: https://portswigger.net/web-security/oauth
+        syncMode: Manual
+        xp: 130
+        skills: [oauth-oidc]
+      - id: m2-ps-api-testing
+        kind: External
+        platform: PortSwigger
+        title: API testing (learning path)
+        description: API-recon en misbruik van niet-gedocumenteerde endpoints.
+        topic: API security
+        difficulty: Advanced
+        minutes: 360
+        url: https://portswigger.net/web-security/learning-paths/api-testing
+        syncMode: Manual
+        xp: 130
+        skills: [api-security]
+      - id: m2-thm-webapppentesting
+        kind: External
+        platform: TryHackMe
+        title: Web Application Pentesting (path)
+        description: Aanvullend pad met webfundamentals, kwetsbaarheden en tools. Deels betaald.
+        topic: Web security
+        difficulty: Intermediate
+        minutes: 1800
+        url: https://tryhackme.com/path/outline/webapppentesting
+        syncMode: Manual
+        xp: 250
+        skills: [owasp-top10]
+      - id: m2-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Web Application Security
+        description: Zeven vragen over SQL injection, XSS, CSRF, IDOR, JWT en OAuth.
+        topic: Web security
+        difficulty: Intermediate
+        minutes: 25
+        xp: 150
+        skills: [sql-injection, xss, csrf, access-control, jwt, oauth-oidc]
+
+  - id: m3-secure-dev
+    title: Secure Software Development
+    order: 4
+    goal: Veilig coderen in C# en ASP.NET Core en je eigen werk kunnen beoordelen.
+    steps:
+      - id: m3-aspnet-security
+        kind: External
+        platform: MicrosoftLearn
+        title: ASP.NET Core security (documentatie)
+        description: Officiële documentatie over authenticatie, autorisatie en gegevensbescherming.
+        topic: ASP.NET Core
+        difficulty: Intermediate
+        minutes: 480
+        url: https://learn.microsoft.com/en-us/aspnet/core/security/
+        syncMode: Manual
+        xp: 150
+        skills: [secure-csharp, authn-authz]
+      - id: m3-owasp-asvs
+        kind: External
+        platform: Other
+        title: OWASP ASVS
+        description: Verificatiestandaard voor applicatiebeveiliging; basis voor je checklist.
+        topic: ASVS
+        difficulty: Intermediate
+        minutes: 240
+        url: https://owasp.org/www-project-application-security-verification-standard/
+        syncMode: Manual
+        xp: 100
+        skills: [asvs, secure-csharp]
+      - id: m3-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Secure C#
+        description: Zes vragen over veilig coderen in C# en ASP.NET Core.
+        topic: Secure coding
+        difficulty: Intermediate
+        minutes: 25
+        xp: 150
+        skills: [secure-csharp, authn-authz, sql-injection]
+
+  - id: azure-foundation
+    title: Azure-fundament
+    order: 5
+    goal: Azure leren kennen en beheren voordat je het beveiligt.
+    steps:
+      - id: az900-exam-page
+        kind: External
+        platform: MicrosoftLearn
+        title: AZ-900 examenpagina (optioneel examen)
+        description: Azure Fundamentals; gebruik de studiegids als leidraad voor de basis.
+        topic: Azure
+        difficulty: Beginner
+        minutes: 900
+        url: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/
+        certification: AZ-900
+        syncMode: CertificateRegistration
+        xp: 200
+        skills: [azure-basics]
+      - id: az104-exam-page
+        kind: External
+        platform: MicrosoftLearn
+        title: AZ-104 Azure Administrator
+        description: Officiële examenpagina en studiegids voor Azure-beheer.
+        topic: Azure
+        difficulty: Intermediate
+        minutes: 3000
+        url: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/
+        certification: AZ-104
+        syncMode: CertificateRegistration
+        xp: 500
+        skills: [azure-basics, azure-security]
+
+  - id: sc300
+    title: SC-300 Identity and Access Administrator
+    order: 6
+    goal: Entra ID, Conditional Access, PIM en workload identities beheersen.
+    steps:
+      - id: sc300-exam-page
+        kind: External
+        platform: MicrosoftLearn
+        title: SC-300 examenpagina en studiegids
+        description: Officiële examenpagina met skills measured.
+        topic: Identity
+        difficulty: Intermediate
+        minutes: 2400
+        url: https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-300/
+        certification: SC-300
+        syncMode: CertificateRegistration
+        xp: 450
+        skills: [entra-id, authn-authz, oauth-oidc]
+
+  - id: sc500
+    title: SC-500 Cloud and AI Security Engineer
+    order: 7
+    goal: Azure-workloads end-to-end beveiligen; opvolger van AZ-500.
+    steps:
+      - id: sc500-certifications-index
+        kind: External
+        platform: MicrosoftLearn
+        title: Microsoft-certificeringen (zoek SC-500)
+        description: Zoek de certificering Cloud and AI Security Engineer Associate en de actuele studiegids.
+        topic: Azure security
+        difficulty: Advanced
+        minutes: 3000
+        url: https://learn.microsoft.com/en-us/credentials/certifications/
+        certification: SC-500
+        syncMode: CertificateRegistration
+        xp: 500
+        skills: [azure-security, sentinel-defender, entra-id]
+      - id: sc200-exam-page
+        kind: External
+        platform: MicrosoftLearn
+        title: SC-200 Security Operations Analyst (optioneel)
+        description: Sentinel, Defender XDR en threat hunting; later, optioneel.
+        topic: Security operations
+        difficulty: Advanced
+        minutes: 2400
+        url: https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-200/
+        certification: SC-200
+        syncMode: CertificateRegistration
+        xp: 400
+        skills: [sentinel-defender]
+
+  - id: m5-devsecops
+    title: DevSecOps
+    order: 8
+    goal: CI/CD en containers beveiligen met geautomatiseerde controles.
+    steps:
+      - id: m5-github-code-security
+        kind: External
+        platform: Other
+        title: GitHub code security (documentatie)
+        description: Code scanning, secret scanning en Dependabot.
+        topic: CI/CD security
+        difficulty: Intermediate
+        minutes: 240
+        url: https://docs.github.com/en/code-security
+        syncMode: Manual
+        xp: 100
+        skills: [devsecops]
+      - id: m5-owasp-zap
+        kind: External
+        platform: Other
+        title: OWASP ZAP
+        description: Dynamische scanner; alleen tegen je lokale testapp gebruiken.
+        topic: DAST
+        difficulty: Intermediate
+        minutes: 240
+        url: https://www.zaproxy.org/
+        syncMode: Manual
+        xp: 100
+        skills: [devsecops]
+      - id: m5-dependency-check
+        kind: External
+        platform: Other
+        title: OWASP Dependency-Check
+        description: Software composition analysis voor bekende kwetsbaarheden.
+        topic: SCA
+        difficulty: Intermediate
+        minutes: 180
+        url: https://owasp.org/www-project-dependency-check/
+        syncMode: Manual
+        xp: 80
+        skills: [devsecops]

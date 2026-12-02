@@ -1,0 +1,124 @@
+@page "/quiz/{StepId}"
+@rendermode InteractiveServer
+@using CyberAcademy.Application.Progress
+@using CyberAcademy.Application.Quiz
+@inject QuizService QuizSvc
+@inject ILogger<QuizPage> Logger
+
+<PageTitle>Quiz</PageTitle>
+
+@if (notFound)
+{
+    <h1>Quiz niet gevonden</h1>
+    <p><a href="/oefeningen">Terug naar de oefeningen</a></p>
+}
+else if (quiz is null)
+{
+    <p>Laden...</p>
+}
+else if (result is null)
+{
+    <h1>@quiz.Title</h1>
+    <p class="muted">Slaag met minstens @quiz.PassPercent%. Je ziet de juiste antwoorden en uitleg pas nadat je hebt ingestuurd.</p>
+    @if (error is not null)
+    {
+        <p class="error" role="alert">@error</p>
+    }
+    @for (var i = 0; i < quiz.Questions.Count; i++)
+    {
+        var qi = i;
+        var q = quiz.Questions[qi];
+        <fieldset class="card question" @key="q.Id">
+            <legend>Vraag @(qi + 1)</legend>
+            <p>@q.Prompt</p>
+            @for (var j = 0; j < q.Options.Count; j++)
+            {
+                var oj = j;
+                <label class="option">
+                    <input type="radio" name="q-@q.Id" checked="@(answers[qi] == oj)" @onchange="() => Choose(qi, oj)" />
+                    <span>@q.Options[oj]</span>
+                </label>
+            }
+        </fieldset>
+    }
+    <button class="btn primary" @onclick="SubmitAsync">Insturen</button>
+}
+else
+{
+    <h1>@quiz!.Title</h1>
+    <p class="@(result.Passed ? "ok" : "error")" role="status">
+        Score: @result.ScorePercent% (@result.Correct van @result.Total goed). @(result.Passed ? "Geslaagd." : $"Je hebt minstens {quiz.PassPercent}% nodig.")
+        Beste score: @result.BestScorePercent%.
+    </p>
+    @foreach (var q in result.Questions)
+    {
+        <section class="card question" @key="q.Id">
+            <p><strong>@q.Prompt</strong></p>
+            <p>Jouw antwoord: @(q.ChosenIndex is { } c ? q.Options[c] : "geen antwoord")</p>
+            @if (!q.Correct)
+            {
+                <p>Juist: @q.Options[q.CorrectIndex]</p>
+            }
+            <p class="meta">@(q.Correct ? "Goed." : "Fout.") @q.Explanation</p>
+        </section>
+    }
+    <div class="actions">
+        <button class="btn" @onclick="Retry">Opnieuw proberen</button>
+        <a class="btn" href="/oefeningen">Terug naar de oefeningen</a>
+        <a class="btn" href="/">Dashboard</a>
+    </div>
+}
+
+@code {
+    [Parameter] public string StepId { get; set; } = "";
+
+    private QuizView? quiz;
+    private QuizResult? result;
+    private int?[] answers = [];
+    private bool notFound;
+    private string? error;
+
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            quiz = await QuizSvc.GetQuizAsync(StepId);
+            answers = new int?[quiz.Questions.Count];
+            result = null;
+            notFound = false;
+        }
+        catch (Exception ex) when (ex is StepNotFoundException or QuizNotFoundException)
+        {
+            notFound = true;
+        }
+    }
+
+    private void Choose(int question, int option) => answers[question] = option;
+
+    private async Task SubmitAsync()
+    {
+        if (answers.Any(a => a is null))
+        {
+            error = "Beantwoord eerst alle vragen.";
+            return;
+        }
+        try
+        {
+            error = null;
+            result = await QuizSvc.SubmitAsync(StepId, answers);
+        }
+        catch (Exception ex) when (ex is ArgumentException or StepNotFoundException or QuizNotFoundException)
+        {
+            Logger.LogWarning(ex, "Quiz submission failed for {StepId}", StepId);
+            error = "Insturen is mislukt.";
+        }
+    }
+
+    private void Retry()
+    {
+        result = null;
+        answers = new int?[quiz!.Questions.Count];
+    }
+}
