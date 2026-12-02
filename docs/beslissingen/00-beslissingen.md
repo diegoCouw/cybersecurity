@@ -17,3 +17,16 @@ Genomen op 2026-12-02 na jouw antwoorden. Wijzigen kan altijd; zeg het en ik pas
 ## Gerelateerd
 
 .NET 8 en .NET 9 zijn sinds 2026-11-10 niet meer ondersteund. Dat staat als eerste werkpunt in `werkpunten.md`: je kunt het navragen zonder code te bekijken.
+
+## Aanvullende technische keuzes in fase 3
+
+| Keuze | Besluit | Reden |
+|---|---|---|
+| Bouwen en testen | Via GitHub Actions in repo `diegoCouw/cybersecurity` | Deze omgeving heeft geen toegang tot .NET en NuGet |
+| Content | YAML ingebed in de Infrastructure-assembly (`catalog.yaml`, `quizzes.yaml`) | Deterministisch laden, ook in tests |
+| Schema | `EnsureCreated`, nog geen migraties | Schema is nog in beweging |
+| XP | Afgeleid van voortgang, niet als aparte events | Voorkomt XP-farming door statuswissels |
+| Handmatige XP | 25% van een gevalideerde stap | Afvinken mag nooit meer lonen dan doen |
+| Streak | Per week, niet per dag | Past bij 5 uur studietijd per week |
+| Agenda | `agenda.md` blijft de bron, app leest alleen | Eén bron van waarheid |
+| Pakketversies | Exact gepind, Dependabot wekelijks | Voorspelbare builds |
