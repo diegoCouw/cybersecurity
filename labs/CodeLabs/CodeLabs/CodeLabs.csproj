@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Exercise = de kwetsbare code die jij herstelt (standaard). Solution = de referentieoplossing (gebruikt door CI). -->
+    <LabVariant Condition="'$(LabVariant)' == ''">Exercise</LabVariant>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>CodeLabs</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(LabVariant)/**/*.cs" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+</Project>

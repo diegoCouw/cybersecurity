@@ -55,10 +55,12 @@ public sealed partial class ChallengeCatalog(IReadOnlyList<ChallengeDefinition> 
                 var hints = c.Hints ?? [];
                 if (hints.Count < 2) errors.Add($"Challenge '{stepId}' needs at least two hints.");
                 if (hints.Any(string.IsNullOrWhiteSpace)) errors.Add($"Challenge '{stepId}' has an empty hint.");
+                if (c.LabUrl is null && string.IsNullOrWhiteSpace(c.Instructions))
+                    errors.Add($"Challenge '{stepId}' needs a labUrl or instructions.");
                 if (c.LabUrl is not null && !IsLocalLabUrl(c.LabUrl))
                     errors.Add($"Challenge '{stepId}' labUrl must be http(s) on localhost or 127.0.0.1 only.");
 
-                result.Add(new ChallengeDefinition(stepId, c.Scenario ?? "", c.Objective ?? "", c.LabUrl, c.FlagSha256 ?? "", hints));
+                result.Add(new ChallengeDefinition(stepId, c.Scenario ?? "", c.Objective ?? "", c.LabUrl, c.FlagSha256 ?? "", hints, string.IsNullOrWhiteSpace(c.Instructions) ? null : c.Instructions.Trim()));
             }
         }
 
@@ -83,6 +85,7 @@ public sealed partial class ChallengeCatalog(IReadOnlyList<ChallengeDefinition> 
         public string? Scenario { get; set; }
         public string? Objective { get; set; }
         public string? LabUrl { get; set; }
+        public string? Instructions { get; set; }
         public string? FlagSha256 { get; set; }
         public List<string>? Hints { get; set; }
     }

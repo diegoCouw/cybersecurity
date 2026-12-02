@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CodeLabs/CodeLabs.csproj" />
+  <Project Path="CodeLabs.Tests/CodeLabs.Tests.csproj" />
+</Solution>
