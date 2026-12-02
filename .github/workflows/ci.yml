@@ -34,3 +34,37 @@ jobs:
         with:
           name: test-results
           path: TestResults/
+
+  lab-smoke:
+    name: VulnerableShop in Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build en start de lab-app
+        run: docker compose -f labs/VulnerableShop/docker-compose.yml up -d --build
+      - name: Wacht op /health
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8081/health; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f labs/VulnerableShop/docker-compose.yml logs
+          exit 1
+      - name: Poort is alleen op 127.0.0.1 gepubliceerd
+        run: |
+          ss -ltn | grep ':8081'
+          ss -ltn | grep -q '127.0.0.1:8081'
+          ! ss -ltn | grep -E '(0\.0\.0\.0|\*|\[::\]):8081'
+      - name: Lab 1 en lab 2 zijn oplosbaar
+        run: |
+          curl -fsS -G --data-urlencode "category=Gadgets' OR 1=1--" http://127.0.0.1:8081/ | grep -q 'CYBER{'
+          curl -fsS -G --data-urlencode "q=zzz' UNION SELECT id, username, password FROM staff--" http://127.0.0.1:8081/search | grep -q 'CYBER{'
+      - name: Gewone aanvraag lekt niets
+        run: |
+          ! curl -fsS "http://127.0.0.1:8081/?category=Gadgets" | grep -q 'CYBER{'
+      - name: Vreemde Host-header wordt geweigerd
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://127.0.0.1:8081/)" = "400"
+      - name: Opruimen
+        if: always()
+        run: docker compose -f labs/VulnerableShop/docker-compose.yml down

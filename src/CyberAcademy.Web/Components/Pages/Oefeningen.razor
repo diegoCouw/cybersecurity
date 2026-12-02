@@ -7,7 +7,7 @@
 <PageTitle>Oefeningen</PageTitle>
 
 <h1>Oefeningen</h1>
-<p class="muted">Eigen quizzen van de Academy. Labs en code-opdrachten volgen in fase 4.</p>
+<p class="muted">Eigen quizzen en labs van de Academy. Labs draaien alleen op je eigen computer.</p>
 
 @if (items is null)
 {
@@ -34,6 +34,10 @@ else
                     @if (step.Kind == StepKind.Quiz)
                     {
                         <a class="btn primary" href="/quiz/@step.Id">@(progress is null ? "Start" : "Opnieuw proberen")</a>
+                    }
+                    else if (step.Kind is StepKind.Lab or StepKind.Challenge)
+                    {
+                        <a class="btn primary" href="/challenge/@step.Id">@(progress is null ? "Start" : progress.Status == ProgressStatus.Completed ? "Bekijk" : "Verder")</a>
                     }
                 </div>
             </article>
