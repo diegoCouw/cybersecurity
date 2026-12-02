@@ -5,8 +5,12 @@
     <Project Path="src/CyberAcademy.Infrastructure/CyberAcademy.Infrastructure.csproj" />
     <Project Path="src/CyberAcademy.Web/CyberAcademy.Web.csproj" />
   </Folder>
+  <Folder Name="/labs/">
+    <Project Path="labs/VulnerableShop/VulnerableShop.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CyberAcademy.UnitTests/CyberAcademy.UnitTests.csproj" />
     <Project Path="tests/CyberAcademy.IntegrationTests/CyberAcademy.IntegrationTests.csproj" />
+    <Project Path="tests/VulnerableShop.Tests/VulnerableShop.Tests.csproj" />
   </Folder>
 </Solution>

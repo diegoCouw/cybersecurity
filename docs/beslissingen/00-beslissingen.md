@@ -30,3 +30,15 @@ Genomen op 2026-12-02 na jouw antwoorden. Wijzigen kan altijd; zeg het en ik pas
 | Streak | Per week, niet per dag | Past bij 5 uur studietijd per week |
 | Agenda | `agenda.md` blijft de bron, app leest alleen | Eén bron van waarheid |
 | Pakketversies | Exact gepind, Dependabot wekelijks | Voorspelbare builds |
+
+## Technische keuzes in fase 4 (eerste deel)
+
+| Keuze | Besluit | Reden |
+|---|---|---|
+| Plaats van labs | Aparte map `labs/` met eigen project, los van de hoofdapp | De kwetsbare code mag nooit in `src/` of in een deployment van de Academy terechtkomen |
+| Isolatie | Docker, poort alleen op `127.0.0.1`, `read_only`, `cap_drop: ALL`, `no-new-privileges`, in-memory database met `PRAGMA query_only` | Een geslaagde injectie kan niets wijzigen en de app is niet vanaf het netwerk bereikbaar |
+| Extra vangnet | Lab-app weigert elke aanvraag met een andere Host-header dan localhost of 127.0.0.1 | Tegen per ongeluk delen en DNS-rebinding |
+| Vlaggen | Alleen als SHA-256-hash in de catalogus; vergelijking met vaste tijd; formaat `CYBER{...}` | De catalogus verklapt niets; vlaggen staan wel in de lab-broncode (eerlijk spelen) |
+| Challenge-URL | Validatie dat `labUrl` alleen naar localhost of 127.0.0.1 wijst | Voorkomt dat de catalogus ooit naar een extern kwetsbaar systeem wijst |
+| Hints | Opgeslagen als `HintsUsed` in de voortgang; na voltooiing gratis | XP blijft afgeleid van de status en kan niet worden afgetapt |
+| Verificatie | CI start de container en voert beide aanvallen uit, controleert poortbinding en Host-weigering | Ik kan Docker hier niet zelf draaien; CI bewijst dat het werkt |

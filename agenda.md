@@ -49,7 +49,7 @@ Status: ☐ gepland ☐ bezig ☑ klaar. Kolom *Wk* is de voorgestelde weekvolgo
 | S17 | 9 | SQL injection: theorie en eerste labs (verborgen data, login-bypass) | https://portswigger.net/web-security/sql-injection | Aantal labs opgelost | | | |
 | S18 | 9 | SQL injection: UNION-aanvallen | https://portswigger.net/web-security/sql-injection/union-attacks | Labs opgelost | | | |
 | S19 | 10 | SQL injection: blind + preventie. Schrijf de veilige C#-variant (parameterized query) | https://portswigger.net/web-security/sql-injection + eigen C# | Labs + eigen code | | | |
-| S20 | 10 | Eigen SQLi-challenge in lokale testapp (beschikbaar vanaf fase 4; anders herhaal PortSwigger-labs) | Academy (VulnerableShop) | Gevonden? Hints gebruikt? | | | |
+| S20 | 10 | Eigen SQLi-challenges in de lokale testapp: start VulnerableShop met Docker en los lab 1 en lab 2 op (Academy, menu Oefeningen) | Academy (VulnerableShop) | Gevonden? Hints gebruikt? | | | |
 | S21 | 11 | Cross-site scripting: reflected en stored | https://portswigger.net/web-security/cross-site-scripting | Labs opgelost | | | |
 | S22 | 11 | XSS DOM-based, CSP en preventie (output encoding in Razor/Blazor) | https://portswigger.net/web-security/cross-site-scripting + MS docs ASP.NET Core security | Labs + notitie | | | |
 | S23 | 12 | CSRF en SameSite-cookies; antiforgery in ASP.NET Core | https://portswigger.net/web-security/csrf + MS docs | Labs opgelost | | | |

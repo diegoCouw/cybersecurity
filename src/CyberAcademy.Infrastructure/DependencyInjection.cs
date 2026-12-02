@@ -1,6 +1,7 @@
 using CyberAcademy.Application.Abstractions;
 using CyberAcademy.Application.Agenda;
 using CyberAcademy.Application.Catalog;
+using CyberAcademy.Application.Challenges;
 using CyberAcademy.Application.Dashboard;
 using CyberAcademy.Application.Progress;
 using CyberAcademy.Application.Quiz;
@@ -30,8 +31,10 @@ public static class DependencyInjection
         services.AddScoped<ProgressService>();
         services.AddScoped<ISkillCatalog, EfSkillCatalog>();
         services.AddScoped<QuizService>();
+        services.AddScoped<ChallengeService>();
         services.AddScoped<DashboardService>();
         services.AddSingleton<IQuizCatalog>(_ => QuizCatalog.LoadEmbedded(ContentLoader.LoadEmbedded()));
+        services.AddSingleton<IChallengeCatalog>(_ => ChallengeCatalog.LoadEmbedded(ContentLoader.LoadEmbedded()));
         services.AddSingleton<IAgendaSource>(sp => new FileAgendaSource(
             configuration["Agenda:Path"], AppContext.BaseDirectory, sp.GetRequiredService<ILogger<FileAgendaSource>>()));
         services.AddSingleton<AgendaService>();

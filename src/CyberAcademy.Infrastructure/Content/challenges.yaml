@@ -1,0 +1,31 @@
+# Eigen challenges voor de kwetsbare testapp VulnerableShop (labs/VulnerableShop, alleen lokaal via Docker).
+# De vlag staat hier alleen als SHA-256-hash. Hints gaan van vaag naar concreet; elke hint kost XP.
+challenges:
+  - stepId: m2-lab-sqli-1
+    labUrl: http://localhost:8081/
+    flagSha256: ab94c2d23a58de3ce0d8c11c9fe4fba25c44f6a19c38897f30054b16a4e96831
+    scenario: >-
+      De webshop toont per categorie alleen producten die al uitgebracht zijn. Marketing houdt echter een
+      product achter dat nog niet in de winkel mag staan. Dat product heeft een geheime vlag in de beschrijving.
+    objective: >-
+      Laat via het categoriefilter ook de niet-uitgebrachte producten zien en dien de vlag in
+      (formaat CYBER{...}).
+    hints:
+      - Kijk naar de URL na het kiezen van een categorie. Welke waarde komt van jou, en wat doet de server ermee?
+      - Probeer een enkele quote (') achter de categorienaam en lees de foutmelding goed. Wat leert die over de query?
+      - De query filtert op categorie én op released = 1. Je wilt de voorwaarde zo aanpassen dat ze altijd waar is, en de rest van de query negeren.
+      - Een tautologie zoals OR 1=1 gevolgd door een SQL-commentaarteken (--) laat de rest van de query vervallen.
+
+  - stepId: m2-lab-sqli-2
+    labUrl: http://localhost:8081/
+    flagSha256: d06b76b4888f4f876f360058cc6cb4da0997bb75dd587e62234d4ae47af2f897
+    scenario: >-
+      Dezelfde webshop heeft ook een tabel met medewerkers. Eén medewerker heeft de vlag als wachtwoord
+      opgeslagen (ja, in leesbare tekst: dat is zelf al een bevinding).
+    objective: >-
+      Haal met een UNION-aanval de gegevens uit de medewerkerstabel via het zoekveld en dien de vlag in.
+    hints:
+      - Je moet gegevens uit een andere tabel in het resultaat van de productquery krijgen. Welk SQL-sleutelwoord combineert resultaten van twee queries?
+      - Bij UNION moeten beide queries hetzelfde aantal kolommen en compatibele types hebben. Hoeveel kolommen toont de productlijst?
+      - Probeer eerst UNION SELECT met NULL-waarden om het aantal kolommen te vinden, en vervang er daarna één door tekst.
+      - SQLite houdt tabelnamen bij in sqlite_master. De medewerkerstabel heet staff en bevat onder andere de kolommen username en password.

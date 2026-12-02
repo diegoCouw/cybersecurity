@@ -2,7 +2,7 @@
 
 Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps / Cloud Security Engineer (Azure), met Microsoft-certificeringen als ruggengraat.
 
-**Status:** Fase 1 klaar. Fase 3 (MVP) gebouwd en groen in CI; wacht op jouw review en feedback. Fase 4 (modules en labs) is de volgende stap.
+**Status:** Fase 1 klaar. Fase 3 (MVP) gebouwd en groen in CI; wacht op jouw review en feedback. Fase 4 is bezig: eerste labs en hints zijn klaar (zie hieronder), code-opdrachten en skill tree volgen.
 **Laatst bijgewerkt:** 2026-12-02
 
 ## Waar staat wat
@@ -57,10 +57,18 @@ Tests: `dotnet test CyberAcademy.slnx`.
 - **Agenda**: alleen-lezen weergave van `agenda.md`.
 - **XP**: gevalideerd werk (quiz) telt volledig, handmatig afgevinkte externe cursussen leveren 25%. XP wordt afgeleid van de voortgang, dus terugzetten kost XP en afvinken herhalen levert niets op.
 
+## Labs en hints (fase 4, eerste deel)
+
+- **VulnerableShop** (`labs/VulnerableShop`): een bewust kwetsbare webwinkel voor lokale oefening, met twee SQL-injectielabs. Alleen bereikbaar via `127.0.0.1`, draait in Docker met beperkte rechten en een in-memory database. Start en regels: `labs/VulnerableShop/README.md`.
+- **Challenge-pagina** (menu Oefeningen, kaart "Lab"): scenario, opdracht, hints en vlag insturen. De catalogus bevat alleen de hash van de vlag.
+- **Hints**: ze gaan van vaag naar concreet en kosten 10% van de XP per hint (maximaal 50%). Na voltooiing zijn hints gratis.
+- Start de testapp met `docker compose -f labs/VulnerableShop/docker-compose.yml up --build` en open http://localhost:8081.
+
 ## Bekende beperkingen
 
 - De knoppen en de quiz zijn nog niet in een echte browser getest: de CI test de pagina's en services, maar niet het klikken. Meld wat niet werkt.
-- Geen aparte skill tree met voorkennis, geen labs, geen code-opdrachten: fase 4.
+- Nog geen skill tree met voorkennis en geen code-opdrachten (fase 4, volgende delen). De labs staan nu alleen bij module 2 (SQL injection).
+- De vlaggen van de labs staan in de broncode van de testapp (de tests hebben ze nodig). Het werkt op eerlijkheid: lees die code pas na de challenge.
 - Schema via `EnsureCreated`, geen migraties.
 - Duur van externe cursussen is een eigen schatting.
 - Microsoft Learn Catalog API-koppeling en examensimulaties: fase 5.

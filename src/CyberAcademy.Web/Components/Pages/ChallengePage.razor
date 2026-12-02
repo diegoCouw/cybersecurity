@@ -1,0 +1,129 @@
+@page "/challenge/{StepId}"
+@rendermode InteractiveServer
+@using CyberAcademy.Application.Challenges
+@using CyberAcademy.Application.Progress
+@inject ChallengeService Challenges
+@inject ILogger<ChallengePage> Logger
+
+<PageTitle>Challenge</PageTitle>
+
+@if (notFound)
+{
+    <h1>Challenge niet gevonden</h1>
+    <p><a href="/oefeningen">Terug naar de oefeningen</a></p>
+}
+else if (view is null)
+{
+    <p>Laden...</p>
+}
+else
+{
+    <h1>@view.Title</h1>
+
+    @if (view.Completed)
+    {
+        <p class="ok" role="status">Voltooid. Hints die je nog opent, kosten geen XP meer.</p>
+    }
+
+    <section class="card">
+        <h2>Situatie</h2>
+        <p>@view.Scenario</p>
+        <h2>Opdracht</h2>
+        <p>@view.Objective</p>
+        @if (view.LabUrl is not null)
+        {
+            <p class="meta">Start eerst de testapp (zie <code>labs/VulnerableShop/README.md</code>) en open dan
+                <a href="@view.LabUrl" target="_blank" rel="noopener noreferrer">@view.LabUrl</a>.
+                Alleen aanvallen op deze lokale testapp, nooit op andere systemen.</p>
+        }
+    </section>
+
+    <section class="card">
+        <h2>Hints (@view.HintsUsed van @view.TotalHints geopend)</h2>
+        @if (!view.Completed)
+        {
+            <p class="meta">Elke hint kost 10% van de XP (maximaal 50%). Probeer eerst zelf.</p>
+        }
+        @if (view.RevealedHints.Count > 0)
+        {
+            <ol>
+                @foreach (var hint in view.RevealedHints)
+                {
+                    <li>@hint</li>
+                }
+            </ol>
+        }
+        @if (view.HintsUsed < view.TotalHints)
+        {
+            <button class="btn" @onclick="RevealAsync">Toon volgende hint</button>
+        }
+    </section>
+
+    <section class="card">
+        <h2>Vlag insturen</h2>
+        @if (message is not null)
+        {
+            <p class="@(messageOk ? "ok" : "error")" role="status">@message</p>
+        }
+        <label for="flag">Vlag (formaat CYBER{...})</label>
+        <input id="flag" type="text" maxlength="@ChallengeService.MaxFlagLength" @bind="flag" autocomplete="off" />
+        <button class="btn primary" @onclick="SubmitAsync">Insturen</button>
+    </section>
+
+    <div class="actions">
+        <a class="btn" href="/oefeningen">Terug naar de oefeningen</a>
+        <a class="btn" href="/">Dashboard</a>
+    </div>
+}
+
+@code {
+    [Parameter] public string StepId { get; set; } = "";
+
+    private ChallengeView? view;
+    private bool notFound;
+    private string flag = "";
+    private string? message;
+    private bool messageOk;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            view = await Challenges.GetAsync(StepId);
+            notFound = false;
+        }
+        catch (Exception ex) when (ex is StepNotFoundException or ChallengeNotFoundException)
+        {
+            notFound = true;
+        }
+    }
+
+    private async Task RevealAsync()
+    {
+        try { view = await Challenges.RevealNextHintAsync(StepId); }
+        catch (Exception ex) when (ex is StepNotFoundException or ChallengeNotFoundException)
+        {
+            Logger.LogWarning(ex, "Hint reveal failed for {StepId}", StepId);
+            notFound = true;
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        try
+        {
+            var result = await Challenges.SubmitFlagAsync(StepId, flag);
+            messageOk = result.Correct;
+            message = result.Correct
+                ? (result.AlreadyCompleted ? "Klopt, maar deze challenge was al voltooid." : "Goed zo, de vlag klopt. Challenge voltooid.")
+                : "Dat is niet de juiste vlag. Controleer het formaat en probeer opnieuw.";
+            if (result.Correct) flag = "";
+            view = await Challenges.GetAsync(StepId);
+        }
+        catch (Exception ex) when (ex is StepNotFoundException or ChallengeNotFoundException)
+        {
+            Logger.LogWarning(ex, "Flag submission failed for {StepId}", StepId);
+            notFound = true;
+        }
+    }
+}

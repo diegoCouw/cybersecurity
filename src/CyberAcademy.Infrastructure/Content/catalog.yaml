@@ -241,6 +241,26 @@ modules:
         syncMode: Manual
         xp: 250
         skills: [owasp-top10]
+      - id: m2-lab-sqli-1
+        kind: Lab
+        platform: Academy
+        title: "Lab: verborgen producten (SQL injection)"
+        description: Eerste SQL-injectie in de lokale testwinkel VulnerableShop. Bedoeld als eerste kennismaking, met hints.
+        topic: SQL injection
+        difficulty: Beginner
+        minutes: 30
+        xp: 60
+        skills: [sql-injection]
+      - id: m2-lab-sqli-2
+        kind: Lab
+        platform: Academy
+        title: "Lab: medewerkersgegevens via UNION"
+        description: Gegevens uit een andere tabel halen met een UNION-aanval in VulnerableShop.
+        topic: SQL injection
+        difficulty: Intermediate
+        minutes: 60
+        xp: 100
+        skills: [sql-injection, owasp-top10]
       - id: m2-quiz
         kind: Quiz
         platform: Academy
