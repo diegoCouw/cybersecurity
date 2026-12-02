@@ -43,6 +43,8 @@ public sealed class UserProgress
     public DateTimeOffset? StartedAt { get; set; }
     public DateTimeOffset? CompletedAt { get; set; }
     public ProgressSource Source { get; set; } = ProgressSource.Manual;
+    /// <summary>Score in percent (0-100) for validated work such as quizzes.</summary>
     public int? Score { get; set; }
+    public int HintsUsed { get; set; }
     public string? Notes { get; set; }
 }

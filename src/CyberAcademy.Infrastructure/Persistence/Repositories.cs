@@ -1,4 +1,5 @@
 using CyberAcademy.Application.Abstractions;
+using CyberAcademy.Application.Dashboard;
 using CyberAcademy.Domain;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,4 +40,10 @@ public sealed class EfProgressRepository(AcademyDbContext db) : IProgressReposit
         await db.SaveChangesAsync(ct);
         db.ChangeTracker.Clear();
     }
+}
+
+public sealed class EfSkillCatalog(AcademyDbContext db) : ISkillCatalog
+{
+    public async Task<IReadOnlyList<Skill>> GetSkillsAsync(CancellationToken ct = default) =>
+        await db.Skills.AsNoTracking().OrderBy(s => s.Name).ToListAsync(ct);
 }

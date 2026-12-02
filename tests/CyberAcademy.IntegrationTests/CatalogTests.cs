@@ -79,3 +79,78 @@ public class CatalogTests : IClassFixture<AcademyFactory>
         await Assert.ThrowsAsync<StepNotFoundException>(() => service.SetManualStatusAsync("does-not-exist", ProgressStatus.Completed));
     }
 }
+
+public class PageTests : IClassFixture<AcademyFactory>
+{
+    private readonly AcademyFactory _factory;
+
+    public PageTests(AcademyFactory factory) => _factory = factory;
+
+    private async Task<string> GetHtmlAsync(string url)
+    {
+        var response = await _factory.CreateSecureClient().GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        return await response.Content.ReadAsStringAsync();
+    }
+
+    [Fact]
+    public async Task Dashboard_ShowsLevelCertificationsAndDisclaimer()
+    {
+        var html = await GetHtmlAsync("/");
+        Assert.Contains("Level 1: Cyber Beginner", html);
+        Assert.Contains("Certificeringsvoortgang", html);
+        Assert.Contains("reikt geen certificaten uit", html);
+        Assert.Contains("SC-900", html);
+        Assert.DoesNotContain("AZ-500", html);
+    }
+
+    [Fact]
+    public async Task Agenda_ShowsSessionsFromAgendaFile()
+    {
+        var html = await GetHtmlAsync("/agenda");
+        Assert.Contains("S01", html);
+        Assert.Contains("Accounts en omgeving", html);
+    }
+
+    [Fact]
+    public async Task Exercises_ListsQuizzes()
+    {
+        var html = await GetHtmlAsync("/oefeningen");
+        Assert.Contains("Quiz Fundamentals", html);
+    }
+
+    [Fact]
+    public async Task QuizPage_DoesNotLeakAnswersOrExplanations()
+    {
+        var html = await GetHtmlAsync("/quiz/m1-quiz");
+        Assert.Contains("Welk protocol zet een domeinnaam om in een IP-adres?", html);
+        Assert.DoesNotContain("DNS (Domain Name System) vertaalt", html);
+        Assert.DoesNotContain("Moderne clients controleren", html);
+    }
+
+    [Fact]
+    public async Task QuizPage_ForUnknownQuiz_ShowsNotFound()
+    {
+        var html = await GetHtmlAsync("/quiz/does-not-exist");
+        Assert.Contains("Quiz niet gevonden", html);
+    }
+
+    [Fact]
+    public async Task PassingAQuiz_RaisesXpOnTheDashboard()
+    {
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var quizzes = scope.ServiceProvider.GetRequiredService<CyberAcademy.Application.Quiz.QuizService>();
+            var view = await quizzes.GetQuizAsync("m1-quiz");
+            var catalog = scope.ServiceProvider.GetRequiredService<CyberAcademy.Application.Quiz.IQuizCatalog>();
+            var definition = catalog.Find("m1-quiz")!;
+            var result = await quizzes.SubmitAsync("m1-quiz", definition.Questions.Select(q => (int?)q.CorrectIndex).ToList());
+            Assert.True(result.Passed);
+            Assert.Equal(view.Questions.Count, result.Total);
+        }
+
+        var html = await GetHtmlAsync("/");
+        Assert.Contains("100 XP", html);
+        Assert.Contains("Level 2: Security Explorer", html);
+    }
+}

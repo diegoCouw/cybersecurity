@@ -83,7 +83,7 @@ else
                     }
                     @if (item.Status != ProgressStatus.Completed)
                     {
-                        <button class="btn primary" @onclick="() => SetStatus(item.Step.Id, ProgressStatus.Completed)">Markeer als voltooid</button>
+                        <button class="btn primary" @onclick="() => SetStatus(item.Step.Id, ProgressStatus.Completed)">@(item.Step.SyncMode == SyncMode.CertificateRegistration ? "Examen behaald" : "Markeer als voltooid")</button>
                     }
                     else
                     {

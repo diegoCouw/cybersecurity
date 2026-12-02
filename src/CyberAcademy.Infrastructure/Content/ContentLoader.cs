@@ -19,7 +19,7 @@ public static class ContentLoader
     {
         var assembly = typeof(AssemblyMarker).Assembly;
         var names = assembly.GetManifestResourceNames()
-            .Where(n => n.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase))
+            .Where(n => n.EndsWith(".yaml", StringComparison.OrdinalIgnoreCase) && !n.EndsWith(".quizzes.yaml", StringComparison.OrdinalIgnoreCase))
             .OrderBy(n => n, StringComparer.Ordinal)
             .ToList();
 

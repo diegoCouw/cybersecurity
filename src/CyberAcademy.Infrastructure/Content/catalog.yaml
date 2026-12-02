@@ -86,6 +86,16 @@ modules:
         syncMode: Manual
         xp: 50
         skills: [crypto-tls, authn-authz]
+      - id: m1-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Fundamentals
+        description: Zeven vragen over netwerken, TLS, wachtwoorden en rechten. Antwoorden en uitleg zie je pas na het insturen.
+        topic: Fundamentals
+        difficulty: Beginner
+        minutes: 20
+        xp: 100
+        skills: [networking, crypto-tls, authn-authz, linux]
 
   - id: sc900
     title: SC-900 Security, Compliance and Identity Fundamentals
@@ -231,6 +241,16 @@ modules:
         syncMode: Manual
         xp: 250
         skills: [owasp-top10]
+      - id: m2-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Web Application Security
+        description: Zeven vragen over SQL injection, XSS, CSRF, IDOR, JWT en OAuth.
+        topic: Web security
+        difficulty: Intermediate
+        minutes: 25
+        xp: 150
+        skills: [sql-injection, xss, csrf, access-control, jwt, oauth-oidc]
 
   - id: m3-secure-dev
     title: Secure Software Development
@@ -261,6 +281,16 @@ modules:
         syncMode: Manual
         xp: 100
         skills: [asvs, secure-csharp]
+      - id: m3-quiz
+        kind: Quiz
+        platform: Academy
+        title: Quiz Secure C#
+        description: Zes vragen over veilig coderen in C# en ASP.NET Core.
+        topic: Secure coding
+        difficulty: Intermediate
+        minutes: 25
+        xp: 150
+        skills: [secure-csharp, authn-authz, sql-injection]
 
   - id: azure-foundation
     title: Azure-fundament

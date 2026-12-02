@@ -55,3 +55,20 @@ public static class TestData
         },
     ];
 }
+
+public sealed class FakeAgendaSource(IEnumerable<CyberAcademy.Application.Agenda.AgendaSession> sessions) : CyberAcademy.Application.Agenda.IAgendaSource
+{
+    public Task<IReadOnlyList<CyberAcademy.Application.Agenda.AgendaSession>> LoadAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<CyberAcademy.Application.Agenda.AgendaSession>>(sessions.ToList());
+}
+
+public sealed class FakeSkillCatalog(IEnumerable<Skill> skills) : CyberAcademy.Application.Dashboard.ISkillCatalog
+{
+    public Task<IReadOnlyList<Skill>> GetSkillsAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<Skill>>(skills.ToList());
+}
+
+public sealed class FakeQuizCatalog(params CyberAcademy.Application.Quiz.QuizDefinition[] quizzes) : CyberAcademy.Application.Quiz.IQuizCatalog
+{
+    public CyberAcademy.Application.Quiz.QuizDefinition? Find(string stepId) => quizzes.FirstOrDefault(q => q.StepId == stepId);
+}

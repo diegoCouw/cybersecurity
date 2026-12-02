@@ -1,17 +1,15 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Floating versions tijdens het skelet; pinnen met lock-bestand zodra de eerste restore slaagt. -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.*" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*" />
-    <PackageVersion Include="Serilog.AspNetCore" Version="9.*" />
-    <PackageVersion Include="YamlDotNet" Version="16.*" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.*" />
-    <PackageVersion Include="xunit" Version="2.9.*" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="3.*" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.*" />
+    <!-- Exact gepind op de versies die CI op 2026-12-02 oploste. Dependabot stelt updates voor. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageVersion Include="YamlDotNet" Version="16.3.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
   </ItemGroup>
 </Project>
