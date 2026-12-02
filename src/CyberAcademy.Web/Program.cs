@@ -1,4 +1,5 @@
 using CyberAcademy.Application;
+using CyberAcademy.Infrastructure;
 using CyberAcademy.Web.Components;
 using Serilog;
 
@@ -15,8 +16,10 @@ try
         .WriteTo.Console());
 
     builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+    builder.Services.AddAcademy(builder.Configuration);
 
     var app = builder.Build();
+    await app.Services.InitializeAcademyAsync();
 
     if (!app.Environment.IsDevelopment())
     {

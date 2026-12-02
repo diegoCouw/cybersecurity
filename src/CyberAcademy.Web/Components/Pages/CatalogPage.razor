@@ -1,0 +1,165 @@
+@page "/catalogus"
+@rendermode InteractiveServer
+@using CyberAcademy.Application.Catalog
+@using CyberAcademy.Application.Progress
+@using CyberAcademy.Domain
+@inject CatalogService CatalogSvc
+@inject ProgressService ProgressSvc
+@inject ILogger<CatalogPage> Logger
+
+<PageTitle>Catalogus</PageTitle>
+
+<h1>Catalogus</h1>
+<p class="muted">
+    Externe opleidingen en oefeningen. De platformen blijven eigenaar van hun inhoud en certificaten;
+    jij registreert je voortgang. De duur is een eigen schatting.
+</p>
+
+<div class="filters">
+    <label>Platform
+        <select @bind="platform" @bind:after="LoadAsync">
+            <option value="">Alle</option>
+            @foreach (var p in Enum.GetValues<Platform>().Where(x => x != Platform.Academy))
+            {
+                <option value="@p">@PlatformLabel(p)</option>
+            }
+        </select>
+    </label>
+    <label>Status
+        <select @bind="status" @bind:after="LoadAsync">
+            <option value="">Alle</option>
+            @foreach (var s in Enum.GetValues<ProgressStatus>())
+            {
+                <option value="@s">@StatusLabel(s)</option>
+            }
+        </select>
+    </label>
+    <label>Zoeken
+        <input type="search" maxlength="100" @bind="search" @bind:event="oninput" @bind:after="LoadAsync" />
+    </label>
+</div>
+
+@if (error is not null)
+{
+    <p class="error" role="alert">@error</p>
+}
+
+@if (items is null)
+{
+    <p>Laden...</p>
+}
+else if (items.Count == 0)
+{
+    <p>Geen resultaten.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var item in items)
+        {
+            <article class="card" @key="item.Step.Id">
+                <div class="card-head">
+                    <span class="badge">@PlatformLabel(item.Step.Platform)</span>
+                    <span class="status status-@item.Status.ToString().ToLowerInvariant()">@StatusLabel(item.Status)</span>
+                </div>
+                <h2>@item.Step.Title</h2>
+                <p>@item.Step.Description</p>
+                <p class="meta">
+                    @item.Step.Topic · @DifficultyLabel(item.Step.Difficulty) · ≈ @Duration(item.Step.EstimatedMinutes) · @item.ModuleTitle
+                </p>
+                @if (item.Step.Certification is { } cert)
+                {
+                    <p class="meta">Bereidt voor op <strong>@cert</strong>, een officieel Microsoft-examen. Dit platform reikt geen certificaat uit.</p>
+                }
+                <p class="meta">Voortgang: @SyncLabel(item.Step.SyncMode)</p>
+                <div class="actions">
+                    @if (!string.IsNullOrEmpty(item.Step.Url))
+                    {
+                        <a class="btn" href="@item.Step.Url" target="_blank" rel="noopener noreferrer">Open op @PlatformLabel(item.Step.Platform)</a>
+                    }
+                    @if (item.Status != ProgressStatus.InProgress && item.Status != ProgressStatus.Completed)
+                    {
+                        <button class="btn" @onclick="() => SetStatus(item.Step.Id, ProgressStatus.InProgress)">Start</button>
+                    }
+                    @if (item.Status != ProgressStatus.Completed)
+                    {
+                        <button class="btn primary" @onclick="() => SetStatus(item.Step.Id, ProgressStatus.Completed)">Markeer als voltooid</button>
+                    }
+                    else
+                    {
+                        <button class="btn" @onclick="() => SetStatus(item.Step.Id, ProgressStatus.NotStarted)">Terugzetten</button>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@code {
+    private IReadOnlyList<CatalogItem>? items;
+    private string platform = "";
+    private string status = "";
+    private string search = "";
+    private string? error;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        var filter = new CatalogFilter(
+            Enum.TryParse<Platform>(platform, out var p) ? p : null,
+            Enum.TryParse<ProgressStatus>(status, out var s) ? s : null,
+            search);
+        items = await CatalogSvc.GetItemsAsync(filter);
+    }
+
+    private async Task SetStatus(string stepId, ProgressStatus newStatus)
+    {
+        try
+        {
+            await ProgressSvc.SetManualStatusAsync(stepId, newStatus);
+            error = null;
+            await LoadAsync();
+        }
+        catch (Exception ex) when (ex is StepNotFoundException or ArgumentException)
+        {
+            Logger.LogWarning(ex, "Could not update progress for step {StepId}", stepId);
+            error = "De status kon niet worden opgeslagen.";
+        }
+    }
+
+    private static string PlatformLabel(Platform p) => p switch
+    {
+        Platform.TryHackMe => "TryHackMe",
+        Platform.HackTheBoxAcademy => "HTB Academy",
+        Platform.PortSwigger => "PortSwigger",
+        Platform.MicrosoftLearn => "Microsoft Learn",
+        Platform.Other => "Documentatie",
+        _ => "Academy",
+    };
+
+    private static string StatusLabel(ProgressStatus s) => s switch
+    {
+        ProgressStatus.NotStarted => "Niet gestart",
+        ProgressStatus.InProgress => "Bezig",
+        _ => "Voltooid",
+    };
+
+    private static string DifficultyLabel(Difficulty d) => d switch
+    {
+        Difficulty.Beginner => "Beginner",
+        Difficulty.Intermediate => "Gemiddeld",
+        _ => "Gevorderd",
+    };
+
+    private static string SyncLabel(SyncMode m) => m switch
+    {
+        SyncMode.OfficialApi => "automatisch via officiële API",
+        SyncMode.DeepLink => "via link, handmatig bijhouden",
+        SyncMode.CertificateRegistration => "handmatig; certificaat registreer je zelf",
+        _ => "handmatig bijhouden",
+    };
+
+    private static string Duration(int minutes) =>
+        minutes >= 120 ? $"{Math.Round(minutes / 60.0)} u" : $"{minutes} min";
+}
