@@ -1,0 +1,235 @@
+# Extra eigen quizvragen (fase 4). Geen overgenomen examenvragen. Correcte antwoorden: nulgebaseerde index.
+quizzes:
+  - stepId: m1-quiz-2
+    passPercent: 70
+    questions:
+      - id: m1b1
+        prompt: Wat is het kernverschil tussen symmetrische en asymmetrische versleuteling?
+        options:
+          - Symmetrisch gebruikt één gedeelde sleutel, asymmetrisch gebruikt een sleutelpaar van een publieke en een private sleutel
+          - Symmetrisch is altijd onveilig, asymmetrisch altijd veilig
+          - Asymmetrisch gebruikt geen sleutels maar alleen een wachtwoord
+          - Symmetrisch kan alleen bestanden versleutelen, asymmetrisch alleen berichten
+        correct: 0
+        explanation: Bij symmetrische versleuteling delen beide partijen dezelfde geheime sleutel. Bij asymmetrische versleuteling hoort bij elke private sleutel een publieke sleutel. TLS combineert beide, omdat symmetrisch sneller is.
+        skills: [crypto-tls]
+      - id: m1b2
+        prompt: Welk principe zegt dat een account alleen de rechten krijgt die het strikt nodig heeft?
+        options: [Security by obscurity, Defense in depth, Least privilege, Fail open]
+        correct: 2
+        explanation: Least privilege beperkt de schade als een account of proces wordt overgenomen. Defense in depth betekent meerdere beveiligingslagen, en security by obscurity is geen beveiliging op zichzelf.
+        skills: [security-fundamentals, authn-authz]
+      - id: m1b3
+        prompt: Een firewall staat op "default deny" voor inkomend verkeer. Wat betekent dat?
+        options:
+          - Alles is toegestaan behalve wat expliciet is geblokkeerd
+          - Alleen verkeer dat expliciet is toegestaan komt binnen
+          - De firewall logt alleen en blokkeert niets
+          - Alleen verkeer over poort 443 komt altijd binnen
+        correct: 1
+        explanation: Bij default deny is alles verboden tenzij er een regel is die het toestaat. Dat is veiliger dan default allow, omdat een vergeten regel dan niets opent.
+        skills: [networking, security-fundamentals]
+      - id: m1b4
+        prompt: Met welk Linux-commando zie je welke TCP-poorten er op je machine luisteren?
+        options: ["chmod -R 755 /", "ss -tln", "cat /etc/hosts", "ping -c 4 localhost"]
+        correct: 1
+        explanation: ss -tln toont TCP-sockets die luisteren (l), zonder namen om te zetten (n). Zo zie je welke diensten bereikbaar zijn. Het oudere equivalent is netstat.
+        skills: [linux, networking]
+      - id: m1b5
+        prompt: Wat is een belangrijke eigenschap van een cryptografische hashfunctie?
+        options:
+          - Je kunt de invoer uit de hash terugrekenen met de juiste sleutel
+          - Dezelfde invoer geeft elke keer een andere hash
+          - Uit de hash is de oorspronkelijke invoer in de praktijk niet terug te rekenen
+          - De hash is altijd even lang als de invoer
+        correct: 2
+        explanation: Een hash is een eenrichtingsfunctie met vaste uitvoerlengte. Dezelfde invoer geeft dezelfde hash. Voor wachtwoorden gebruik je daarom een traag, gezouten algoritme.
+        skills: [crypto-tls]
+      - id: m1b6
+        prompt: Waarom helpt meervoudige authenticatie (MFA) als een wachtwoord is gelekt?
+        options:
+          - Het wachtwoord wordt automatisch ongeldig
+          - De aanvaller heeft ook de tweede factor nodig, bijvoorbeeld een code of beveiligingssleutel
+          - Het account wordt geblokkeerd voor altijd
+          - MFA versleutelt het wachtwoord opnieuw
+        correct: 1
+        explanation: 'Een gestolen wachtwoord alleen is dan niet genoeg. MFA is geen garantie: phishing van de tweede factor of vermoeidheidsaanvallen op meldingen blijven mogelijk.'
+        skills: [authn-authz, security-fundamentals]
+      - id: m1b7
+        prompt: Wat is een man-in-the-middle-aanval?
+        options:
+          - Een aanvaller onderschept of wijzigt verkeer tussen twee partijen die denken rechtstreeks met elkaar te praten
+          - Een aanvaller raadt wachtwoorden door alles te proberen
+          - Een aanvaller overspoelt een server met aanvragen
+          - Een aanvaller zet een virus op een USB-stick
+        correct: 0
+        explanation: Bij een man-in-the-middle zit de aanvaller tussen client en server. TLS met certificaatcontrole beschermt hiertegen, op voorwaarde dat de client het certificaat echt valideert.
+        skills: [networking, crypto-tls]
+      - id: m1b8
+        prompt: Waarvoor dient User Account Control (UAC) in Windows?
+        options:
+          - Het versleutelt de hele schijf
+          - Het vraagt om bevestiging voordat een proces met beheerdersrechten draait, zodat standaardprocessen beperkt blijven
+          - Het scant bestanden op virussen
+          - Het beheert wachtwoorden van alle gebruikers
+        correct: 1
+        explanation: UAC laat programma's standaard met beperkte rechten draaien en vraagt toestemming voor verhoging. Het is een extra drempel tegen ongewenste wijzigingen, geen vervanging van antivirus.
+        skills: [windows-security]
+
+  - stepId: m2-quiz-2
+    passPercent: 70
+    questions:
+      - id: m2b1
+        prompt: Welke maatregel beschermt het best tegen stored XSS bij het tonen van gebruikersinhoud?
+        options:
+          - Aanhalingstekens uit de invoer verwijderen
+          - Alleen validatie in de browser
+          - Alle tekst naar kleine letters omzetten
+          - Contextgevoelige output-encoding op het moment van tonen
+        correct: 3
+        explanation: Encodeer bij uitvoer voor de context waarin de data terechtkomt (HTML, attribuut, JavaScript, URL). Razor en Blazor doen dat standaard voor HTML. Invoerfilters alleen zijn onbetrouwbaar.
+        skills: [xss]
+      - id: m2b2
+        prompt: Wat doet het cookie-attribuut SameSite=Lax?
+        options:
+          - Het cookie wordt nooit verstuurd
+          - Het cookie wordt niet meegestuurd bij de meeste cross-site subverzoeken, zoals een POST vanaf een andere site
+          - Het cookie wordt alleen over HTTP verstuurd
+          - Het cookie wordt versleuteld
+        correct: 1
+        explanation: Met Lax gaat het cookie wel mee bij een gewone navigatie met GET naar jouw site, maar niet bij POST-verzoeken vanuit een andere site. Dat verkleint het CSRF-risico, maar antiforgery-tokens blijven nodig.
+        skills: [csrf]
+      - id: m2b3
+        prompt: Een ingelogde gebruiker verandert /orders/1001 in /orders/1002 en ziet andermans bestelling. Wat is de juiste oplossing?
+        options:
+          - Het ordernummer in de URL willekeurig maken en verder niets doen
+          - De URL verbergen met JavaScript
+          - Op de server controleren of de ingelogde gebruiker eigenaar van de bestelling is
+          - Alleen HTTPS afdwingen
+        correct: 2
+        explanation: Dit is een IDOR, een gebrek in autorisatie. Onvoorspelbare ids maken misbruik moeilijker, maar de echte oplossing is een eigenaarcontrole op de server bij elk verzoek.
+        skills: [access-control]
+      - id: m2b4
+        prompt: Wat is het risico als een server bij JWT-validatie het algoritme uit het token zelf overneemt?
+        options:
+          - Een aanvaller kan een token zonder geldige handtekening laten accepteren, bijvoorbeeld met alg none
+          - Tokens verlopen sneller
+          - Tokens worden zwaarder om te versturen
+          - Er is geen risico
+        correct: 0
+        explanation: De server moet zelf vastleggen welke algoritmes en sleutels hij accepteert en de handtekening altijd valideren. Anders kan een aanvaller tokens vervalsen.
+        skills: [jwt]
+      - id: m2b5
+        prompt: Waarom gebruik je de state-parameter in een OAuth 2.0-autorisatiecodeflow?
+        options:
+          - Om het access token te versleutelen
+          - Om de gebruiker sneller in te laten loggen
+          - Om het aantal scopes te beperken
+          - Om het antwoord te koppelen aan de sessie die de aanvraag startte, tegen CSRF op de redirect
+        correct: 3
+        explanation: Zonder state kan een aanvaller een eigen autorisatiecode in iemands sessie laten landen. De state is een onvoorspelbare waarde die je bij terugkeer controleert.
+        skills: [oauth-oidc, csrf]
+      - id: m2b6
+        prompt: Wat kenmerkt blind SQL injection?
+        options:
+          - De applicatie toont de queryresultaten of foutmeldingen niet, dus je leidt informatie af uit gedrag zoals verschil in antwoord of vertraging
+          - De aanval werkt alleen op oude databases
+          - De aanvaller ziet altijd de volledige databasestructuur
+          - Er is geen SQL-query bij betrokken
+        correct: 0
+        explanation: Bij blind SQLi is er geen directe uitvoer. Aanvallers testen waar/onwaar-voorwaarden of tijdvertraging. Parameterized queries voorkomen ook deze variant.
+        skills: [sql-injection]
+      - id: m2b7
+        prompt: Waartoe dient rate limiting op een inlogpagina?
+        options:
+          - Het versnelt de pagina
+          - Het beperkt brute force en credential stuffing doordat het aantal pogingen per tijdseenheid wordt begrensd
+          - Het vervangt de noodzaak van sterke wachtwoorden
+          - Het voorkomt SQL injection
+        correct: 1
+        explanation: Een limiet per account en per bron maakt massaal proberen duur en zichtbaar. Combineer het met MFA, een wachtwoordbeleid en het opsporen van gelekte wachtwoorden.
+        skills: [authn-authz, api-security]
+      - id: m2b8
+        prompt: Een API-model heeft de eigenschap IsAdmin. Een gebruiker stuurt dat veld mee in een profielupdate en wordt beheerder. Hoe heet dit en wat helpt?
+        options:
+          - 'Mass assignment (over-posting): bind aan een eigen invoermodel met alleen toegestane velden'
+          - 'SQL injection: gebruik parameters'
+          - 'Clickjacking: gebruik X-Frame-Options'
+          - 'Path traversal: normaliseer paden'
+        correct: 0
+        explanation: Een model binder vult elke eigenschap die hij kan vinden. Gebruik een apart DTO met alleen de velden die de gebruiker mag wijzigen, en zet gevoelige velden alleen op de server.
+        skills: [api-security, access-control, secure-csharp]
+
+  - stepId: m3-quiz-2
+    passPercent: 70
+    questions:
+      - id: m3b1
+        prompt: Wanneer gebruik je resource-based authorization in ASP.NET Core in plaats van alleen rollen?
+        options:
+          - Als je geen gebruikers hebt
+          - Als de beslissing afhangt van het specifieke object, bijvoorbeeld dat alleen de eigenaar een document mag wijzigen
+          - Als je HTTPS wilt afdwingen
+          - Als je wachtwoorden wilt hashen
+        correct: 1
+        explanation: Rollen zeggen wat een type gebruiker mag. Of iemand dit ene document mag bewerken, hangt van het document af. Daarvoor gebruik je een IAuthorizationService met een eis en een handler.
+        skills: [secure-csharp, access-control]
+      - id: m3b2
+        prompt: Waar bewaar je tijdens lokale ontwikkeling een geheim zoals een API-sleutel, zonder dat het in Git terechtkomt?
+        options:
+          - In appsettings.json in de repo
+          - In een commentaar in de code
+          - In user secrets of in een omgevingsvariabele
+          - In de URL van de applicatie
+        correct: 2
+        explanation: User secrets staan buiten de projectmap en dus buiten Git. In productie gebruik je bijvoorbeeld Azure Key Vault of beheerde identiteiten. Een geheim dat ooit in Git stond, beschouw je als gelekt.
+        skills: [secure-csharp, devsecops]
+      - id: m3b3
+        prompt: Welke EF Core-aanroep voegt een variabele veilig als parameter in een raw SQL-query?
+        options:
+          - FromSqlRaw($"SELECT * FROM Users WHERE Name = '{naam}'")
+          - FromSqlInterpolated($"SELECT * FROM Users WHERE Name = {naam}")
+          - FromSqlRaw("SELECT * FROM Users WHERE Name = '" + naam + "'")
+          - ExecuteSqlRaw(string.Format("DELETE FROM Users WHERE Name = '{0}'", naam))
+        correct: 1
+        explanation: FromSqlInterpolated zet elke interpolatiewaarde om in een databaseparameter. Bij FromSqlRaw met een zelf samengestelde string plak je de waarde in de SQL-tekst en ontstaat SQL injection.
+        skills: [sql-injection, secure-csharp]
+      - id: m3b4
+        prompt: Welke gegevens horen niet in logbestanden?
+        options:
+          - Wachtwoorden, tokens en geheime sleutels
+          - Het tijdstip van een fout
+          - De statuscode van een aanvraag
+          - De naam van de gebruikte klasse
+        correct: 0
+        explanation: Logs worden vaak breed gedeeld en lang bewaard. Log wat nodig is om fouten te vinden, en nooit geheimen of onnodig persoonsgegevens. Let ook op logregels met gebruikersinvoer (log injection).
+        skills: [secure-csharp, asvs]
+      - id: m3b5
+        prompt: Wat doet "dotnet list package --vulnerable --include-transitive"?
+        options:
+          - Het installeert automatisch alle beveiligingsupdates
+          - Het controleert de code op SQL injection
+          - Het verwijdert onveilige pakketten
+          - Het toont pakketten met bekende kwetsbaarheden, ook die indirect via andere pakketten binnenkomen
+        correct: 3
+        explanation: Het commando vergelijkt je afhankelijkheden met bekende adviezen. Het past niets aan en kijkt niet naar je eigen code. Met --include-transitive zie je ook de indirecte pakketten.
+        skills: [devsecops, secure-csharp]
+      - id: m3b6
+        prompt: Wat is OWASP ASVS?
+        options:
+          - Een verzameling verificatie-eisen voor applicatiebeveiliging, verdeeld in drie niveaus
+          - Een scanner die automatisch alle kwetsbaarheden vindt
+          - Een Microsoft-certificering
+          - Een lijst met de tien meest gebruikte wachtwoorden
+        correct: 0
+        explanation: De Application Security Verification Standard is een checklist met controleerbare eisen. Niveau 1 is het minimum voor alle applicaties, hogere niveaus gelden voor gevoelige systemen.
+        skills: [asvs]
+      - id: m3b7
+        prompt: Wat doet HSTS (UseHsts in ASP.NET Core)?
+        options:
+          - Het versleutelt de database
+          - Het blokkeert alle cross-origin verzoeken
+          - Het vertelt browsers dat ze een domein een bepaalde tijd alleen via HTTPS mogen benaderen
+          - Het controleert wachtwoordsterkte
+        correct: 2
+        explanation: De Strict-Transport-Security-header zorgt dat de browser zelf van http naar https gaat, ook als iemand per ongeluk http intikt. Het beperkt downgrade-aanvallen. In ontwikkeling zet je het meestal uit.
+        skills: [secure-csharp, crypto-tls]

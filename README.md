@@ -64,6 +64,22 @@ Tests: `dotnet test CyberAcademy.slnx`.
 - **Hints**: ze gaan van vaag naar concreet en kosten 10% van de XP per hint (maximaal 50%). Na voltooiing zijn hints gratis.
 - Start de testapp met `docker compose -f labs/VulnerableShop/docker-compose.yml up --build` en open http://localhost:8081.
 
+## Code-opdrachten (fase 4.3)
+
+- Map `labs/CodeLabs`: drie kwetsbare C#-fragmenten (SQL injection, wachtwoordopslag, path traversal). Jij herstelt de code in je eigen IDE.
+- Controle met `dotnet test` in `labs/CodeLabs`: rode tests betekenen dat de kwetsbaarheid er nog is. Als alles groen is, staat je vlag in `labs/CodeLabs/vlaggen/` en dien je die in via de Academy (Oefeningen).
+- `dotnet test CyberAcademy.slnx` draait deze opdrachten bewust **niet** mee, zodat die gewone testrun groen blijft. Uitleg staat in `labs/CodeLabs/README.md`.
+
+## Skill tree (fase 4.5)
+
+- Pagina **Skills**: skills in niveaus, met voorkennis. Het is adviserend: niets wordt geblokkeerd.
+- Per skill geef je zelf aan hoe goed je hem kent (nog niets, basis, redelijk, sterk). Het dashboard gebruikt dat voor de aanbeveling: binnen de eerste module met openstaande stappen kiest het de stap bij de skill die je het laagst inschatte en waarvan de voorkennis in orde is.
+- Je bestaande `academy.db` hoeft niet verwijderd te worden: de nieuwe tabel voor de zelfbeoordeling wordt bij het starten automatisch aangemaakt.
+
+## Quizzen
+
+Zes eigen quizzen: Fundamentals, Fundamentals 2, Web Application Security, Web Application Security 2, Secure C# en Secure C# 2. Alle vragen zijn zelf geschreven.
+
 ## Logging
 
 - De app logt met Serilog naar de console en naar `logs/academy-<datum>.log`, **één bestand per dag**. De map `logs/` staat naast de plek waar je `dotnet run` start en staat in `.gitignore`.
@@ -75,7 +91,7 @@ Tests: `dotnet test CyberAcademy.slnx`.
 ## Bekende beperkingen
 
 - De knoppen en de quiz zijn nog niet in een echte browser getest: de CI test de pagina's en services, maar niet het klikken. Meld wat niet werkt.
-- Nog geen skill tree met voorkennis en geen code-opdrachten (fase 4, volgende delen). De labs staan nu alleen bij module 2 (SQL injection).
+- Labs en code-opdrachten zijn er nu voor SQL injection (twee labs) en secure coding in C# (drie opdrachten). Meer volgt in fase 6.
 - De vlaggen van de labs staan in de broncode van de testapp (de tests hebben ze nodig). Het werkt op eerlijkheid: lees die code pas na de challenge.
 - Schema via `EnsureCreated`, geen migraties.
 - Duur van externe cursussen is een eigen schatting.

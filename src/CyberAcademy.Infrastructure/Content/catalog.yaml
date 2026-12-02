@@ -97,6 +97,16 @@ modules:
         minutes: 20
         xp: 100
         skills: [networking, crypto-tls, authn-authz, linux]
+      - id: m1-quiz-2
+        kind: Quiz
+        platform: Academy
+        title: "Quiz Fundamentals 2: versleuteling, netwerk en Windows"
+        description: "Acht extra vragen over cryptografie, least privilege, firewalls, Linux, hashing, MFA en Windows."
+        topic: Fundamentals
+        difficulty: Beginner
+        minutes: 20
+        xp: 80
+        skills: [networking, crypto-tls, authn-authz, linux, windows-security, security-fundamentals]
 
   - id: sc900
     title: SC-900 Security, Compliance and Identity Fundamentals
@@ -272,6 +282,16 @@ modules:
         minutes: 25
         xp: 150
         skills: [sql-injection, xss, csrf, access-control, jwt, oauth-oidc]
+      - id: m2-quiz-2
+        kind: Quiz
+        platform: Academy
+        title: "Quiz Web Application Security 2: verdieping"
+        description: "Acht vragen over XSS-encoding, SameSite, IDOR, JWT-validatie, OAuth state, blind SQLi, rate limiting en mass assignment."
+        topic: Web security
+        difficulty: Intermediate
+        minutes: 25
+        xp: 120
+        skills: [sql-injection, xss, csrf, access-control, jwt, oauth-oidc, api-security, authn-authz, secure-csharp]
 
   - id: m3-secure-dev
     title: Secure Software Development
@@ -342,6 +362,16 @@ modules:
         minutes: 25
         xp: 150
         skills: [secure-csharp, authn-authz, sql-injection]
+      - id: m3-quiz-2
+        kind: Quiz
+        platform: Academy
+        title: "Quiz Secure C# 2: ASP.NET Core in de praktijk"
+        description: "Zeven vragen over resource-based authorization, geheimen, EF Core en SQL, logging, afhankelijkheden, ASVS en HSTS."
+        topic: Secure coding
+        difficulty: Intermediate
+        minutes: 25
+        xp: 120
+        skills: [secure-csharp, access-control, sql-injection, devsecops, asvs, crypto-tls]
 
   - id: azure-foundation
     title: Azure-fundament
