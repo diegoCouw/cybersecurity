@@ -24,10 +24,14 @@ public class LoggingTests : IClassFixture<AcademyFactory>
     [Fact]
     public async Task Requests_AreWrittenToADailyLogFile()
     {
+        var self = new System.Text.StringBuilder();
+        Serilog.Debugging.SelfLog.Enable(m => self.AppendLine(m));
         var client = _factory.CreateSecureClient();
         await client.GetAsync("/health");
 
-        Assert.True(Directory.Exists(_factory.LogDirectory));
+        var cwdLogs = Path.Combine(Directory.GetCurrentDirectory(), "logs");
+        Assert.True(Directory.Exists(_factory.LogDirectory),
+            $"SelfLog: [{self}] expectedDir={_factory.LogDirectory} cwd={Directory.GetCurrentDirectory()} cwdLogsExists={Directory.Exists(cwdLogs)} files=[{(Directory.Exists(cwdLogs) ? string.Join(',', Directory.GetFiles(cwdLogs)) : "")}]");
         var files = Directory.GetFiles(_factory.LogDirectory, "academy-*.log");
         Assert.Single(files);
         Assert.Matches(@"academy-\d{8}\.log$", files[0]);
