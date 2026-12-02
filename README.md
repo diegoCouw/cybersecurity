@@ -29,6 +29,10 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 3. Ik werk logboek, resultaten, werkpunten en agenda bij en pas de volgende sessies aan als nodig.
 4. Bij elke sessie-update controleer ik `docs/aandachtspunten.md` en meld ik als een signaalmoment (🔔) aan de beurt is.
 
+## Afspraken
+
+De werkafspraken (onder andere: na elke sessie stelt Claude de vragen via een formulier) staan in [docs/afspraken.md](docs/afspraken.md).
+
 ## Regels
 
 - Offensieve oefeningen alleen in labs van de platformen of in een lokale, geïsoleerde testomgeving.
