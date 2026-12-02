@@ -48,3 +48,11 @@ public sealed class UserProgress
     public int HintsUsed { get; set; }
     public string? Notes { get; set; }
 }
+
+/// <summary>Self-assessment of a skill: 0 = nothing yet, 1 = basics, 2 = reasonable, 3 = strong. Used to tune recommendations.</summary>
+public sealed class SkillAssessment
+{
+    public string SkillId { get; set; } = "";
+    public int Level { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+}

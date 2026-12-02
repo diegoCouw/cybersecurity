@@ -3,27 +3,28 @@
 # URLs: alleen pagina's waarvan het bestaan gecontroleerd is. Exacte Microsoft Learn-modules
 # volgen via de Learn Catalog API (stap 5.2).
 
+# requires: voorkennis. Alleen adviserend: er wordt niets geblokkeerd.
 skills:
   - { id: networking, name: Networking }
   - { id: linux, name: Linux }
   - { id: windows-security, name: Windows security }
-  - { id: crypto-tls, name: Cryptografie en TLS }
-  - { id: authn-authz, name: Authenticatie en autorisatie }
-  - { id: owasp-top10, name: OWASP Top 10 }
-  - { id: sql-injection, name: SQL injection }
-  - { id: xss, name: Cross-site scripting }
-  - { id: csrf, name: CSRF }
-  - { id: access-control, name: Access control }
-  - { id: jwt, name: JWT-beveiliging }
-  - { id: oauth-oidc, name: OAuth 2.0 en OpenID Connect }
-  - { id: api-security, name: API security }
-  - { id: secure-csharp, name: Secure coding in C# }
-  - { id: asvs, name: OWASP ASVS }
-  - { id: azure-basics, name: Azure basis }
-  - { id: entra-id, name: Microsoft Entra ID }
-  - { id: azure-security, name: Azure security }
-  - { id: sentinel-defender, name: Defender en Sentinel }
-  - { id: devsecops, name: DevSecOps }
+  - { id: crypto-tls, name: Cryptografie en TLS, requires: [networking] }
+  - { id: authn-authz, name: Authenticatie en autorisatie, requires: [security-fundamentals] }
+  - { id: owasp-top10, name: OWASP Top 10, requires: [security-fundamentals, networking] }
+  - { id: sql-injection, name: SQL injection, requires: [owasp-top10] }
+  - { id: xss, name: Cross-site scripting, requires: [owasp-top10] }
+  - { id: csrf, name: CSRF, requires: [owasp-top10] }
+  - { id: access-control, name: Access control, requires: [authn-authz, owasp-top10] }
+  - { id: jwt, name: JWT-beveiliging, requires: [authn-authz, crypto-tls] }
+  - { id: oauth-oidc, name: OAuth 2.0 en OpenID Connect, requires: [authn-authz, jwt] }
+  - { id: api-security, name: API security, requires: [owasp-top10, authn-authz] }
+  - { id: secure-csharp, name: Secure coding in C#, requires: [owasp-top10] }
+  - { id: asvs, name: OWASP ASVS, requires: [secure-csharp] }
+  - { id: azure-basics, name: Azure basis, requires: [networking] }
+  - { id: entra-id, name: Microsoft Entra ID, requires: [azure-basics, authn-authz] }
+  - { id: azure-security, name: Azure security, requires: [azure-basics, entra-id] }
+  - { id: sentinel-defender, name: Defender en Sentinel, requires: [azure-security] }
+  - { id: devsecops, name: DevSecOps, requires: [secure-csharp, azure-basics] }
   - { id: security-fundamentals, name: Security fundamentals }
 
 modules:

@@ -9,6 +9,7 @@ public sealed class AcademyDbContext(DbContextOptions<AcademyDbContext> options)
     public DbSet<Module> Modules => Set<Module>();
     public DbSet<ModuleStep> Steps => Set<ModuleStep>();
     public DbSet<UserProgress> Progress => Set<UserProgress>();
+    public DbSet<SkillAssessment> SkillAssessments => Set<SkillAssessment>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -35,6 +36,12 @@ public sealed class AcademyDbContext(DbContextOptions<AcademyDbContext> options)
             e.Property(x => x.Difficulty).HasConversion<string>().HasMaxLength(30);
             e.Property(x => x.SyncMode).HasConversion<string>().HasMaxLength(40);
             e.PrimitiveCollection(x => x.SkillIds);
+        });
+
+        b.Entity<SkillAssessment>(e =>
+        {
+            e.HasKey(x => x.SkillId);
+            e.Property(x => x.SkillId).HasMaxLength(100);
         });
 
         b.Entity<UserProgress>(e =>

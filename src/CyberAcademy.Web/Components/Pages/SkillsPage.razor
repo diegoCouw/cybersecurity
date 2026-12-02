@@ -1,0 +1,110 @@
+@page "/skills"
+@rendermode InteractiveServer
+@using CyberAcademy.Application.Skills
+@inject SkillTreeService SkillTree
+@inject ILogger<SkillsPage> Logger
+
+<PageTitle>Skills</PageTitle>
+
+<h1>Skill tree</h1>
+<p class="muted">
+    Elke skill bouwt voort op de skills in de rij erboven. Niets is geblokkeerd: een skill die "voorkennis ontbreekt" toont,
+    is een advies om eerst die stof te doen. Je eigen inschatting (nog niets, basis, redelijk, sterk) stuurt de aanbevelingen op het dashboard.
+</p>
+
+@if (error is not null)
+{
+    <p class="error" role="alert">@error</p>
+}
+
+@if (tree is null)
+{
+    <p>Laden...</p>
+}
+else
+{
+    @foreach (var tier in tree.ByTier)
+    {
+        <section class="card" @key="tier.Key">
+            <h2>@(tier.Key == 0 ? "Fundament" : $"Niveau {tier.Key}")</h2>
+            <div class="grid">
+                @foreach (var node in tier)
+                {
+                    <article class="card skill-node" @key="node.Id">
+                        <div class="card-head">
+                            <strong>@node.Name</strong>
+                            <span class="status status-@StatusClass(node.Status)">@StatusLabel(node.Status)</span>
+                        </div>
+                        <div class="bar small" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Percent(node.Mastery)">
+                            <div class="bar-fill" style="width:@Percent(node.Mastery)%"></div>
+                        </div>
+                        <p class="meta">
+                            @(node.StepCount == 0 ? "Nog geen onderdelen gekoppeld" : $"{Percent(node.Mastery)}% voltooid ({node.StepCount} onderdelen)")
+                        </p>
+                        @if (node.Requires.Count > 0)
+                        {
+                            <p class="meta">Bouwt voort op: @string.Join(", ", node.Requires.Select(r => r.Name))</p>
+                        }
+                        @if (node.MissingPrerequisites.Count > 0)
+                        {
+                            <p class="meta">Voorkennis ontbreekt: @string.Join(", ", node.MissingPrerequisites.Select(r => r.Name))</p>
+                        }
+                        <fieldset class="self">
+                            <legend class="meta">Mijn inschatting</legend>
+                            @for (var level = SelfLevels.Min; level <= SelfLevels.Max; level++)
+                            {
+                                var l = level;
+                                <button class="btn @(node.SelfLevel == l ? "primary" : "")" aria-pressed="@(node.SelfLevel == l)"
+                                        @onclick="() => SetAsync(node.Id, l)">@SelfLevels.Label(l)</button>
+                            }
+                        </fieldset>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+}
+
+@code {
+    private SkillTreeModel? tree;
+    private string? error;
+
+    protected override async Task OnInitializedAsync() => tree = await SkillTree.GetAsync();
+
+    private async Task SetAsync(string skillId, int level)
+    {
+        try
+        {
+            error = null;
+            await SkillTree.SetSelfAssessmentAsync(skillId, level);
+            tree = await SkillTree.GetAsync();
+        }
+        catch (Exception ex) when (ex is SkillNotFoundException or ArgumentOutOfRangeException)
+        {
+            Logger.LogWarning(ex, "Self-assessment for {SkillId} failed", skillId);
+            error = "Opslaan van je inschatting is mislukt.";
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error while saving the self-assessment for {SkillId}", skillId);
+            error = "Er ging iets mis. Het is gelogd.";
+        }
+    }
+
+    private static int Percent(double fraction) => (int)Math.Round(fraction * 100);
+
+    private static string StatusClass(SkillStatus s) => s switch
+    {
+        SkillStatus.Mastered => "completed",
+        SkillStatus.InProgress => "inprogress",
+        _ => "notstarted",
+    };
+
+    private static string StatusLabel(SkillStatus s) => s switch
+    {
+        SkillStatus.Mastered => "Beheerst",
+        SkillStatus.InProgress => "Bezig",
+        SkillStatus.Locked => "Voorkennis ontbreekt",
+        _ => "Beschikbaar",
+    };
+}

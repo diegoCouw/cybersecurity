@@ -4,7 +4,14 @@ using YamlDotNet.Serialization.NamingConventions;
 
 namespace CyberAcademy.Infrastructure.Content;
 
-public sealed record ContentSet(IReadOnlyList<Skill> Skills, IReadOnlyList<Module> Modules);
+public sealed record ContentSet(
+    IReadOnlyList<Skill> Skills,
+    IReadOnlyList<Module> Modules,
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? SkillRequires = null)
+{
+    /// <summary>Prerequisites per skill id, from the YAML. Kept out of the database on purpose: the skill graph is content, not user data.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<string>> Requires { get; } = SkillRequires ?? new Dictionary<string, IReadOnlyList<string>>();
+}
 
 public sealed class ContentValidationException(IReadOnlyList<string> errors)
     : Exception("Content is invalid:" + Environment.NewLine + string.Join(Environment.NewLine, errors))
@@ -43,6 +50,7 @@ public static class ContentLoader
             .Build();
 
         var skills = new List<Skill>();
+        var requires = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal);
         var modules = new List<Module>();
         var errors = new List<string>();
 
@@ -50,7 +58,11 @@ public static class ContentLoader
         {
             var file = deserializer.Deserialize<ContentFileDto>(text) ?? new ContentFileDto();
             foreach (var s in file.Skills ?? [])
+            {
                 skills.Add(new Skill { Id = s.Id ?? "", Name = s.Name ?? "" });
+                if (!string.IsNullOrWhiteSpace(s.Id) && s.Requires is { Count: > 0 })
+                    requires[s.Id] = s.Requires;
+            }
 
             foreach (var m in file.Modules ?? [])
             {
@@ -84,9 +96,10 @@ public static class ContentLoader
         }
 
         Validate(skills, modules, errors);
+        ValidateSkillGraph(skills, requires, errors);
         if (errors.Count > 0)
             throw new ContentValidationException(errors);
-        return new ContentSet(skills, modules);
+        return new ContentSet(skills, modules, requires);
     }
 
     private static void Validate(List<Skill> skills, List<Module> modules, List<string> errors)
@@ -131,6 +144,34 @@ public static class ContentLoader
         }
     }
 
+    private static void ValidateSkillGraph(List<Skill> skills, Dictionary<string, IReadOnlyList<string>> requires, List<string> errors)
+    {
+        var ids = skills.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var (skill, list) in requires)
+        {
+            if (list.Distinct().Count() != list.Count) errors.Add($"Skill '{skill}' lists a prerequisite twice.");
+            foreach (var r in list)
+            {
+                if (r == skill) errors.Add($"Skill '{skill}' requires itself.");
+                else if (!ids.Contains(r)) errors.Add($"Skill '{skill}' requires unknown skill '{r}'.");
+            }
+        }
+
+        // Cycle detection (depth-first search with colours).
+        var state = new Dictionary<string, int>(StringComparer.Ordinal); // 1 = visiting, 2 = done
+        bool Visit(string id)
+        {
+            if (state.TryGetValue(id, out var s)) return s == 1;
+            state[id] = 1;
+            foreach (var r in requires.GetValueOrDefault(id) ?? [])
+                if (r != id && ids.Contains(r) && Visit(r)) return true;
+            state[id] = 2;
+            return false;
+        }
+        foreach (var id in ids)
+            if (Visit(id)) { errors.Add($"The skill prerequisites contain a cycle involving '{id}'."); break; }
+    }
+
     private static T ParseEnum<T>(string? value, T fallback, string what, List<string> errors) where T : struct, Enum
     {
         if (string.IsNullOrWhiteSpace(value)) return fallback;
@@ -149,6 +190,7 @@ public static class ContentLoader
     {
         public string? Id { get; set; }
         public string? Name { get; set; }
+        public List<string>? Requires { get; set; }
     }
 
     private sealed class ModuleDto
