@@ -1,6 +1,6 @@
 # Fase 2: Implementatieplan
 
-**Status:** fase 3 is gebouwd en door jou getest (2026-12-02). Fase 4 is bezig: 4.2 en 4.4 zijn klaar; 4.1, 4.3, 4.5 en 4.6 volgen.
+**Status:** fase 3 is gebouwd en door jou getest (2026-12-02). Fase 4 is klaar (4.1 t/m 4.6). Fase 5 (Microsoft-certificeringstrajecten) is de volgende stap.
 
 Uitgangspunt: kleine stappen die elk apart te testen zijn. Het leertraject start **niet** pas als de app klaar is: de agenda en Markdown-bestanden werken vanaf dag 1.
 
@@ -24,12 +24,12 @@ Gebouwd in fase 3: 3.1 t/m 3.8. Bij 3.8 is de agenda alleen-lezen; plannen blijf
 
 ## Fase 4: Eerste modules en labs
 
-- 4.1 Content voor M1 en M2 (quizzen, eigen oefeningen).
+- 4.1 Content voor M1 en M2 (quizzen, eigen oefeningen). **Klaar**: twee extra quizzen (Fundamentals 2, Web Application Security 2) en twee SQLi-labs.
 - 4.2 `VulnerableShop` in Docker (localhost-only), met eerste SQLi-challenge en vlag-validatie. **Klaar**: twee labs (verborgen producten, UNION), CI start de container en voert beide aanvallen uit.
-- 4.3 Kwetsbare C#-fragmenten + validatie via unit tests.
+- 4.3 Kwetsbare C#-fragmenten + validatie via unit tests. **Klaar**: drie opdrachten in `labs/CodeLabs`; CI bewijst dat de kwetsbare variant rood en de oplossing groen is.
 - 4.4 Hints in stappen, XP-aftrek per hint. **Klaar**: hints per challenge, 10% XP-aftrek per hint (maximaal 50%).
-- 4.5 Skill tree en `SkillAssessment`, regelgebaseerde aanbevelingen.
-- 4.6 Content M3.
+- 4.5 Skill tree en `SkillAssessment`, regelgebaseerde aanbevelingen. **Klaar**.
+- 4.6 Content M3. **Klaar**: code-opdrachten en quiz Secure C# 2.
 
 ## Fase 5: Microsoft-certificeringstrajecten
 

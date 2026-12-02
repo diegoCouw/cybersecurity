@@ -42,3 +42,16 @@ Genomen op 2026-12-02 na jouw antwoorden. Wijzigen kan altijd; zeg het en ik pas
 | Challenge-URL | Validatie dat `labUrl` alleen naar localhost of 127.0.0.1 wijst | Voorkomt dat de catalogus ooit naar een extern kwetsbaar systeem wijst |
 | Hints | Opgeslagen als `HintsUsed` in de voortgang; na voltooiing gratis | XP blijft afgeleid van de status en kan niet worden afgetapt |
 | Verificatie | CI start de container en voert beide aanvallen uit, controleert poortbinding en Host-weigering | Ik kan Docker hier niet zelf draaien; CI bewijst dat het werkt |
+
+## Technische keuzes in fase 4 (tweede deel)
+
+| Keuze | Besluit | Reden |
+|---|---|---|
+| Code-opdrachten | Aparte solution `labs/CodeLabs` met `Exercise/` (kwetsbaar) en `Solution/` (referentie), gekozen via `LabVariant` | De gewone testrun blijft groen en je werkt in je eigen IDE met de tools die je kent |
+| Bewijs in CI | Solution moet groen zijn, de beveiligingstests moeten op Exercise allemaal falen, de basistests moeten slagen | Een opdracht die al groen is of niets controleert, valt meteen op |
+| Vlag bij code-opdrachten | Tests schrijven de vlag naar `labs/CodeLabs/vlaggen/` zodra de beveiligingstests slagen | Zelfde challenge-pagina en hints als bij de labs |
+| Skill-voorkennis | In de YAML (`requires`), niet in de database | De graaf is inhoud, geen gebruikersdata; geen schemawijziging nodig |
+| Voorkennis | Adviserend: niets wordt geblokkeerd | Jij kent soms al iets; geforceerd slot zou frustreren |
+| Zelfbeoordeling | Nieuwe tabel `SkillAssessments`, aangemaakt met `CREATE TABLE IF NOT EXISTS` bij het starten | Bestaande `academy.db` blijft werken zonder verwijderen; migraties blijven een werkpunt |
+| Aanbevelingen | Regelgebaseerd: afmaken wat bezig is, dan de eerste open module, daarbinnen laagste zelfbeoordeling en voorkennis in orde | Voorspelbaar en uitlegbaar, geen AI nodig |
+| Mastery | Aandeel van het XP-gewicht van afgeronde stappen per skill; 80% telt als beheerst, 50% ontgrendelt vervolgskills | Grote onderdelen wegen zwaarder dan kleine |

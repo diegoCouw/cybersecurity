@@ -28,7 +28,7 @@ Status: ☐ gepland ☐ bezig ☑ klaar. Kolom *Wk* is de voorgestelde weekvolgo
 | S06 | 3 | Windows security: accounts, groepen, NTLM/Kerberos op conceptniveau | TryHackMe Windows-rooms | Rooms voltooid | | | |
 | S07 | 4 | Authenticatie en autorisatie, hashing en symmetrische/asymmetrische cryptografie | TryHackMe Cryptography-rooms + eigen C#-oefening (hash een wachtwoord) | Eigen code bewaard in src/ of resultaten/ | | | |
 | S08 | 4 | TLS en certificaten (je werkt veel met certificaten): bekijk een certificaatketen, vervaldata, SAN | openssl/browser + MS-documentatie over PKI | Notitie: hoe werkt een keten | | | |
-| S09 | 5 | Quiz en herhaling module 1; werkpunten bijwerken | Eigen quiz (Academy, vanaf fase 3) of zelftest | Score + werkpunten | | | |
+| S09 | 5 | Quiz en herhaling module 1; werkpunten bijwerken | Eigen quizzen in de Academy: Fundamentals en Fundamentals 2 | Score + werkpunten | | | |
 | S10 | 5 | Boss module 1: afrondende gratis room/challenge zonder hints 🔔 Signaal: beoordeel of de gratis laag volstaat of betaalde cursussen nodig zijn (zie docs/aandachtspunten.md) | TryHackMe | Resultaat in resultaten/ | | | |
 
 ## SC-900
@@ -59,23 +59,23 @@ Status: ☐ gepland ☐ bezig ☑ klaar. Kolom *Wk* is de voorgestelde weekvolgo
 | S27 | 14 | JWT-aanvallen en correcte validatie | https://portswigger.net/web-security/jwt | Labs opgelost | | | |
 | S28 | 14 | OAuth 2.0 en OpenID Connect: aanvallen en juiste flows | https://portswigger.net/web-security/oauth | Labs opgelost | | | |
 | S29 | 15 | API-testing | https://portswigger.net/web-security/learning-paths/api-testing | Labs opgelost | | | |
-| S30 | 15 | ASP.NET Core security-checklist doornemen + quiz | MS docs ASP.NET Core security | Score | | | |
+| S30 | 15 | ASP.NET Core security-checklist doornemen + quizzen Web Application Security en Web Application Security 2 (Academy) | MS docs ASP.NET Core security | Score | | | |
 | S31 | 16 | Boss module 2: gemengde Practitioner-labs + beveilig een kwetsbare API (Academy, fase 4) | https://portswigger.net/web-security + Academy | Resultaat | | | |
 
 ## M3 Secure Software Development
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S32 | 16 | Secure coding C#: input validatie, model binding, over-posting | MS docs + OWASP Cheat Sheet Series | Eigen voorbeelden | | | |
-| S33 | 17 | Parameterized queries en valkuilen in ORMs (FromSqlRaw, string-interpolatie, Dapper) | MS docs EF Core + OWASP | Code-oefening | | | |
-| S34 | 17 | Wachtwoord-hashing en ASP.NET Core Identity | MS docs + OWASP Password Storage Cheat Sheet | Code-oefening | | | |
+| S32 | 16 | Secure coding C#: input validatie, model binding, over-posting | MS docs + OWASP Cheat Sheet Series | Eigen voorbeelden + code-opdracht 3 (path traversal) in de Academy | | | |
+| S33 | 17 | Parameterized queries en valkuilen in ORMs (FromSqlRaw, string-interpolatie, Dapper) | MS docs EF Core + OWASP | Code-opdracht 1 (SQL injection herstellen) in de Academy | | | |
+| S34 | 17 | Wachtwoord-hashing en ASP.NET Core Identity | MS docs + OWASP Password Storage Cheat Sheet | Code-opdracht 2 (wachtwoordopslag) in de Academy | | | |
 | S35 | 18 | Cookie- vs bearer-authenticatie, token-validatieparameters correct instellen | MS docs | Code-oefening | | | |
 | S36 | 18 | Autorisatiebeleid en resource-based authorization | MS docs | Code-oefening | | | |
 | S37 | 19 | Secrets-beheer: user-secrets, omgevingsvariabelen, secret scanning, Key Vault (intro) | MS docs + GitHub secret scanning docs | Notitie | | | |
 | S38 | 19 | Afhankelijkheden: dotnet list package --vulnerable, Dependabot, SBOM | MS docs + GitHub docs | Scan-resultaat van eigen project | | | |
 | S39 | 20 | OWASP ASVS: kies niveau 1 en maak een checklist | OWASP ASVS | Checklist in docs/ | | | |
 | S40 | 20 | Review van kwetsbare voorbeeldcode (uit de Academy of een bewust kwetsbaar voorbeeldproject): zoek 5 zwakke plekken met je ASVS-checklist. 🔔 Signaal: vanaf nu kan werkcode-beoordeling relevant worden (zie docs/aandachtspunten.md) | ASVS-checklist | Bevindingen in werkpunten.md | | | |
-| S41 | 21 | Boss module 3: debug 5 kwetsbare C#-fragmenten + quiz | Academy (fase 4) | Score | | | |
+| S41 | 21 | Boss module 3: herhaal de drie code-opdrachten zonder hints, plus de quizzen Secure C# en Secure C# 2 | Academy (fase 4) | Score | | | |
 
 ## Azure-fundament (AZ-900-basis + AZ-104)
 
