@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CyberAcademy.Domain/CyberAcademy.Domain.csproj" />
+    <Project Path="src/CyberAcademy.Application/CyberAcademy.Application.csproj" />
+    <Project Path="src/CyberAcademy.Infrastructure/CyberAcademy.Infrastructure.csproj" />
+    <Project Path="src/CyberAcademy.Web/CyberAcademy.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CyberAcademy.UnitTests/CyberAcademy.UnitTests.csproj" />
+    <Project Path="tests/CyberAcademy.IntegrationTests/CyberAcademy.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

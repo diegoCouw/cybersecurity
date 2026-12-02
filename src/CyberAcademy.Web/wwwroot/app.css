@@ -1,0 +1,5 @@
+:root { color-scheme: dark; --bg:#0b1220; --panel:#121a2c; --text:#e6edf7; --accent:#38bdf8; }
+body { margin:0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { padding: .75rem 1.5rem; background: var(--panel); border-bottom: 1px solid #1f2a44; }
+.brand { color: var(--accent); font-weight: 700; text-decoration: none; }
+.content { padding: 1.5rem; max-width: 72rem; margin: 0 auto; }
