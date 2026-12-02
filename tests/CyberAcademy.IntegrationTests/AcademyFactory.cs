@@ -14,7 +14,7 @@ public sealed class AcademyFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Academy", $"Data Source={_dbPath}");
-        builder.UseSetting("Serilog:WriteTo:0:Args:path", Path.Combine(LogDirectory, "academy-.log"));
+        builder.UseSetting(CyberAcademy.Web.LoggingDefaults.ConfigKey, Path.Combine(LogDirectory, "academy-.log"));
     }
 
     public HttpClient CreateSecureClient() =>
