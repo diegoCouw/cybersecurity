@@ -46,7 +46,8 @@ public sealed class DashboardService(
     IProgressRepository progress,
     ISkillCatalog skills,
     AgendaService agenda,
-    IClock clock)
+    IClock clock,
+    Skills.SkillTreeService? skillTree = null)
 {
     public async Task<DashboardModel> GetAsync(CancellationToken ct = default)
     {
@@ -100,27 +101,19 @@ public sealed class DashboardService(
             level, totalXp, streak,
             moduleProgress.Count(m => m.IsComplete), modules.Count,
             moduleProgress, skillProgress, certifications, recent,
-            Recommend(modules, steps, StatusOf),
+            RecommendationEngine.Recommend(modules, steps, StatusOf, await LoadNodesAsync(ct)),
             await agenda.GetWeeklyGoalAsync(ct),
             await agenda.GetNextSessionAsync(ct));
     }
 
-    /// <summary>Prefers work in progress, otherwise the first open step of the earliest module.</summary>
-    internal static RecommendedStep? Recommend(IReadOnlyList<Module> modules, IReadOnlyList<ModuleStep> steps, Func<ModuleStep, ProgressStatus> statusOf)
+    private async Task<IReadOnlyDictionary<string, Skills.SkillNode>> LoadNodesAsync(CancellationToken ct)
     {
-        var order = modules.ToDictionary(m => m.Id, m => m.Order);
-        var titles = modules.ToDictionary(m => m.Id, m => m.Title);
-        var open = steps
-            .Where(s => statusOf(s) != ProgressStatus.Completed)
-            .OrderBy(s => order.GetValueOrDefault(s.ModuleId, int.MaxValue))
-            .ThenBy(s => s.Order)
-            .ToList();
-
-        var inProgress = open.FirstOrDefault(s => statusOf(s) == ProgressStatus.InProgress);
-        if (inProgress is not null)
-            return new RecommendedStep(inProgress, titles.GetValueOrDefault(inProgress.ModuleId, ""), "Je bent hier al mee bezig. Rond het af.");
-
-        var next = open.FirstOrDefault();
-        return next is null ? null : new RecommendedStep(next, titles.GetValueOrDefault(next.ModuleId, ""), "Eerstvolgende stap in je traject.");
+        if (skillTree is null) return new Dictionary<string, Skills.SkillNode>();
+        var tree = await skillTree.GetAsync(ct);
+        return tree.Nodes.ToDictionary(n => n.Id);
     }
+
+    /// <summary>Kept for the simple case without skill information.</summary>
+    internal static RecommendedStep? Recommend(IReadOnlyList<Module> modules, IReadOnlyList<ModuleStep> steps, Func<ModuleStep, ProgressStatus> statusOf) =>
+        RecommendationEngine.Recommend(modules, steps, statusOf);
 }

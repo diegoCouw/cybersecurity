@@ -47,6 +47,10 @@ else
                 {
                     <a class="btn primary" href="/quiz/@rec.Step.Id">Start de quiz</a>
                 }
+                else if (rec.Step.Kind is StepKind.Lab or StepKind.Challenge)
+                {
+                    <a class="btn primary" href="/challenge/@rec.Step.Id">Start de opdracht</a>
+                }
                 else
                 {
                     <a class="btn primary" href="/catalogus">Naar de catalogus</a>
@@ -97,7 +101,7 @@ else
                 </div>
             }
         </div>
-        <p class="meta">Een eenvoudig overzicht. De echte skill tree met voorkennis volgt in een latere stap.</p>
+        <p class="meta"><a href="/skills">Bekijk de skill tree</a> met voorkennis en je eigen zelfbeoordeling.</p>
     </section>
 
     <div class="grid two">
