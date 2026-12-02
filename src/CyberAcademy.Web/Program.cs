@@ -1,10 +1,14 @@
 using CyberAcademy.Application;
 using CyberAcademy.Infrastructure;
+using CyberAcademy.Web;
 using CyberAcademy.Web.Components;
 using Serilog;
 
+// Startlogger: vangt ook fouten tijdens het opstarten op. Schrijft naar hetzelfde dagbestand als de hoofdlogger
+// (shared: true staat meerdere schrijvers toe) zodat een crash bij het starten niet alleen op de console staat.
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
+    .WriteTo.File(LoggingDefaults.DefaultPath, rollingInterval: LoggingDefaults.Interval, retainedFileCountLimit: LoggingDefaults.RetainedFileCountLimit, shared: true, outputTemplate: LoggingDefaults.OutputTemplate)
     .CreateBootstrapLogger();
 
 try
@@ -14,7 +18,13 @@ try
     // preserveStaticLogger: several hosts can live in one process (integration tests).
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)
-        .WriteTo.Console(), preserveStaticLogger: true);
+        .WriteTo.Console()
+        .WriteTo.File(
+            context.Configuration[LoggingDefaults.ConfigKey] ?? LoggingDefaults.DefaultPath,
+            rollingInterval: LoggingDefaults.Interval,
+            retainedFileCountLimit: LoggingDefaults.RetainedFileCountLimit,
+            shared: true,
+            outputTemplate: LoggingDefaults.OutputTemplate), preserveStaticLogger: true);
 
     builder.Services.AddRazorComponents().AddInteractiveServerComponents();
     builder.Services.AddAcademy(builder.Configuration);
@@ -36,7 +46,8 @@ try
         await next();
     });
 
-    app.UseSerilogRequestLogging();
+    // Met preserveStaticLogger blijft Log.Logger de startlogger; daarom expliciet de hoofdlogger gebruiken.
+    app.UseSerilogRequestLogging(options => options.Logger = app.Services.GetRequiredService<Serilog.ILogger>());
     app.UseHttpsRedirection();
     app.UseAntiforgery();
     app.MapStaticAssets();

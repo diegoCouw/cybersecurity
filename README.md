@@ -64,6 +64,14 @@ Tests: `dotnet test CyberAcademy.slnx`.
 - **Hints**: ze gaan van vaag naar concreet en kosten 10% van de XP per hint (maximaal 50%). Na voltooiing zijn hints gratis.
 - Start de testapp met `docker compose -f labs/VulnerableShop/docker-compose.yml up --build` en open http://localhost:8081.
 
+## Logging
+
+- De app logt met Serilog naar de console en naar `logs/academy-<datum>.log`, **één bestand per dag**. De map `logs/` staat naast de plek waar je `dotnet run` start en staat in `.gitignore`.
+- Er worden maximaal **25 logbestanden** bewaard. Serilog verwijdert het oudste bestand automatisch zodra er een 26e bijkomt; je hoeft zelf niets op te ruimen.
+- Het logniveau stel je in via `src/CyberAcademy.Web/appsettings.json` (sectie `Serilog`). Bestandsnaam, dagritme en het maximum van 25 bestanden staan in `src/CyberAcademy.Web/LoggingDefaults.cs`; een andere map kan via de instelling `Academy:LogPath`.
+- Vlaggen, quizantwoorden en andere ingevoerde antwoorden worden niet gelogd, alleen of een poging goed of fout was.
+- Bij een fout: kijk eerst in het nieuwste bestand en zoek naar `[ERR]` of `[FTL]`.
+
 ## Bekende beperkingen
 
 - De knoppen en de quiz zijn nog niet in een echte browser getest: de CI test de pagina's en services, maar niet het klikken. Meld wat niet werkt.

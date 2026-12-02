@@ -100,11 +100,21 @@ else
 
     private async Task RevealAsync()
     {
-        try { view = await Challenges.RevealNextHintAsync(StepId); }
+        try
+        {
+            view = await Challenges.RevealNextHintAsync(StepId);
+            Logger.LogInformation("Hint {Count} revealed for {StepId}", view.HintsUsed, StepId);
+        }
         catch (Exception ex) when (ex is StepNotFoundException or ChallengeNotFoundException)
         {
             Logger.LogWarning(ex, "Hint reveal failed for {StepId}", StepId);
             notFound = true;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error while revealing a hint for {StepId}", StepId);
+            message = "Er ging iets mis bij het tonen van de hint. Het is gelogd.";
+            messageOk = false;
         }
     }
 
@@ -113,6 +123,8 @@ else
         try
         {
             var result = await Challenges.SubmitFlagAsync(StepId, flag);
+            // De ingestuurde vlag zelf wordt bewust nooit gelogd.
+            Logger.LogInformation("Flag submitted for {StepId}: {Outcome}", StepId, result.Correct ? "correct" : "incorrect");
             messageOk = result.Correct;
             message = result.Correct
                 ? (result.AlreadyCompleted ? "Klopt, maar deze challenge was al voltooid." : "Goed zo, de vlag klopt. Challenge voltooid.")
@@ -124,6 +136,12 @@ else
         {
             Logger.LogWarning(ex, "Flag submission failed for {StepId}", StepId);
             notFound = true;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error while submitting a flag for {StepId}", StepId);
+            messageOk = false;
+            message = "Er ging iets mis bij het controleren. Het is gelogd; probeer het later opnieuw.";
         }
     }
 }
