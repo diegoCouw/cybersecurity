@@ -19,6 +19,8 @@ jobs:
           global-json-file: global.json
       - name: Restore
         run: dotnet restore CyberAcademy.slnx
+      - name: Resolved package versions
+        run: dotnet list CyberAcademy.slnx package --include-transitive | grep -E '>' | sort -u | head -80
       - name: Build
         run: dotnet build CyberAcademy.slnx --no-restore -c Release
       - name: Test
