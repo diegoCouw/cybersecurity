@@ -78,13 +78,18 @@ jobs:
         with:
           global-json-file: global.json
       - name: Referentieoplossing (Solution) moet volledig slagen
-        run: dotnet test labs/CodeLabs/CodeLabs.slnx -c Release --no-incremental -p:LabVariant=Solution
-      - name: Kwetsbare variant (Exercise): basiswerking moet slagen
-        run: dotnet test labs/CodeLabs/CodeLabs.slnx -c Release --no-incremental -p:LabVariant=Exercise --filter "Category=Basis"
-      - name: Kwetsbare variant (Exercise): elke beveiligingstest moet falen
+        run: |
+          dotnet clean labs/CodeLabs/CodeLabs.slnx -c Release
+          dotnet test labs/CodeLabs/CodeLabs.slnx -c Release -p:LabVariant=Solution
+      - name: "Kwetsbare variant (Exercise): basiswerking moet slagen"
+        run: |
+          dotnet clean labs/CodeLabs/CodeLabs.slnx -c Release
+          dotnet test labs/CodeLabs/CodeLabs.slnx -c Release -p:LabVariant=Exercise --filter "Category=Basis"
+      - name: "Kwetsbare variant (Exercise): elke beveiligingstest moet falen"
         run: |
           set +e
-          dotnet test labs/CodeLabs/CodeLabs.slnx -c Release --no-incremental -p:LabVariant=Exercise --filter "Category=Security" --logger "trx;LogFileName=security.trx" --results-directory TestResults
+          dotnet clean labs/CodeLabs/CodeLabs.slnx -c Release
+          dotnet test labs/CodeLabs/CodeLabs.slnx -c Release -p:LabVariant=Exercise --filter "Category=Security" --logger "trx;LogFileName=security.trx" --results-directory TestResults
           code=$?
           set -e
           test "$code" -ne 0 || { echo "Beveiligingstests slagen op de kwetsbare code: de opdracht is niet kwetsbaar genoeg"; exit 1; }
