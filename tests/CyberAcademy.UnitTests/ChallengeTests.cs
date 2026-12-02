@@ -221,4 +221,32 @@ public class ChallengeContentTests
         Assert.Contains(ex.Errors, e => e.Contains("unknown step"));
         Assert.Contains(ex.Errors, e => e.Contains("not of kind Lab or Challenge"));
     }
+
+    [Fact]
+    public void Parse_RequiresLabUrlOrInstructions()
+    {
+        var content = ContentLoader.LoadEmbedded();
+        var yaml = """
+            challenges:
+              - stepId: m3-code-sqli
+                flagSha256: ab94c2d23a58de3ce0d8c11c9fe4fba25c44f6a19c38897f30054b16a4e96831
+                scenario: s
+                objective: o
+                hints: [a, b]
+            """;
+        var ex = Assert.Throws<ContentValidationException>(() => ChallengeCatalog.Parse([yaml], content));
+        Assert.Contains(ex.Errors, e => e.Contains("labUrl or instructions"));
+    }
+
+    [Fact]
+    public void CodeChallenges_HaveInstructions_AndNoLabUrl()
+    {
+        var catalog = ChallengeCatalog.LoadEmbedded(ContentLoader.LoadEmbedded());
+        foreach (var id in new[] { "m3-code-sqli", "m3-code-password", "m3-code-path" })
+        {
+            var c = catalog.Find(id)!;
+            Assert.Null(c.LabUrl);
+            Assert.False(string.IsNullOrWhiteSpace(c.Instructions));
+        }
+    }
 }

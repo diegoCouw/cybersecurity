@@ -76,7 +76,7 @@ public sealed class ChallengeService(IChallengeCatalog challenges, ICatalogRepos
         var used = Math.Clamp(current?.HintsUsed ?? 0, 0, challenge.Hints.Count);
         return new ChallengeView(
             step.Id, step.Title, challenge.Scenario, challenge.Objective, challenge.LabUrl,
-            challenge.Hints.Count, challenge.Hints.Take(used).ToList(), completed, used);
+            challenge.Hints.Count, challenge.Hints.Take(used).ToList(), completed, used, challenge.Instructions);
     }
 
     private async Task<(ModuleStep Step, ChallengeDefinition Challenge)> ResolveAsync(string stepId, CancellationToken ct)

@@ -10,7 +10,8 @@ public sealed record ChallengeDefinition(
     string Objective,
     string? LabUrl,
     string FlagSha256,
-    IReadOnlyList<string> Hints);
+    IReadOnlyList<string> Hints,
+    string? Instructions = null);
 
 public sealed record ChallengeView(
     string StepId,
@@ -21,7 +22,8 @@ public sealed record ChallengeView(
     int TotalHints,
     IReadOnlyList<string> RevealedHints,
     bool Completed,
-    int HintsUsed);
+    int HintsUsed,
+    string? Instructions = null);
 
 public sealed record FlagResult(bool Correct, bool AlreadyCompleted);
 

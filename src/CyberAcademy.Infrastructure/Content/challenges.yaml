@@ -29,3 +29,45 @@ challenges:
       - Bij UNION moeten beide queries hetzelfde aantal kolommen en compatibele types hebben. Hoeveel kolommen toont de productlijst?
       - Probeer eerst UNION SELECT met NULL-waarden om het aantal kolommen te vinden, en vervang er daarna één door tekst.
       - SQLite houdt tabelnamen bij in sqlite_master. De medewerkerstabel heet staff en bevat onder andere de kolommen username en password.
+
+  - stepId: m3-code-sqli
+    flagSha256: fe17f69ac8fe439680935e0cc1841afae6cc9b6425d4c04b6cad0292288e1fbe
+    instructions: >-
+      Zo werk je eraan: 1) open labs/CodeLabs/CodeLabs/Exercise/ProductRepository.cs in je IDE. 2) Voer in de map labs/CodeLabs uit: dotnet test --filter "FullyQualifiedName~Oefening1". Rode tests betekenen dat de kwetsbaarheid er nog is. 3) Herstel de code tot alle tests groen zijn. 4) De vlag verschijnt dan in labs/CodeLabs/vlaggen/oefening-1.txt. Dien hem hier in. Kijk niet in de map Solution of in de testbestanden voordat je klaar bent.
+    scenario: >-
+      Een collega heeft een zoekfunctie voor een webshop geschreven die de zoekterm rechtstreeks in de SQL-tekst plakt. Hij heeft het nooit getest met een quote in de zoekterm.
+    objective: >-
+      Maak ProductRepository.SearchNames veilig zonder het gedrag voor gewone zoekopdrachten te veranderen.
+    hints:
+      - Welke waarde komt van de gebruiker, en op welke manier komt die in de SQL-tekst terecht?
+      - Een gebruiker mag nooit SQL-tekst kunnen toevoegen. Zoek in de Microsoft-documentatie naar SqliteParameter en SqliteCommand.Parameters.
+      - Zet in de query een parameter zoals @pattern en geef de waarde apart mee. De procentstekens voor LIKE horen bij de waarde, niet bij de SQL-tekst.
+      - 'command.Parameters.AddWithValue("@pattern", "%" + term + "%") en in de SQL: name LIKE @pattern.'
+
+  - stepId: m3-code-password
+    flagSha256: b1981ede30f0282700220866075c3a279f85b8a8e3b47d4d7d1ddf6ecf4bab35
+    instructions: >-
+      Zo werk je eraan: 1) open labs/CodeLabs/CodeLabs/Exercise/PasswordHasher.cs in je IDE. 2) Voer in de map labs/CodeLabs uit: dotnet test --filter "FullyQualifiedName~Oefening2". Rode tests betekenen dat de kwetsbaarheid er nog is. 3) Herstel de code tot alle tests groen zijn. 4) De vlag verschijnt dan in labs/CodeLabs/vlaggen/oefening-2.txt. Dien hem hier in. Kijk niet in de map Solution of in de testbestanden voordat je klaar bent.
+    scenario: >-
+      Een oude applicatie slaat wachtwoorden op als SHA-256 zonder salt. Na een datalek zijn die hashes in minuten te kraken.
+    objective: >-
+      Schrijf Hash en Verify opnieuw met PBKDF2 en het formaat dat in de commentaar van PasswordHasher.cs staat.
+    hints:
+      - Wat maakt SHA-256 ongeschikt voor wachtwoorden? Denk aan snelheid en aan twee gebruikers met hetzelfde wachtwoord.
+      - Zoek naar Rfc2898DeriveBytes.Pbkdf2 en RandomNumberGenerator.GetBytes in de .NET-documentatie.
+      - Maak per wachtwoord een nieuwe salt van 16 bytes en bewaar iteraties, salt en hash samen in de opgeslagen tekst, zodat Verify alles kan teruglezen.
+      - Vergelijk de berekende en de opgeslagen hash met CryptographicOperations.FixedTimeEquals en vang FormatException af bij beschadigde waarden.
+
+  - stepId: m3-code-path
+    flagSha256: 34ec4738a521acc62344008b2611e6adf45eba4141dd0f53fc683e7c55a8f59f
+    instructions: >-
+      Zo werk je eraan: 1) open labs/CodeLabs/CodeLabs/Exercise/DocumentStore.cs in je IDE. 2) Voer in de map labs/CodeLabs uit: dotnet test --filter "FullyQualifiedName~Oefening3". Rode tests betekenen dat de kwetsbaarheid er nog is. 3) Herstel de code tot alle tests groen zijn. 4) De vlag verschijnt dan in labs/CodeLabs/vlaggen/oefening-3.txt. Dien hem hier in. Kijk niet in de map Solution of in de testbestanden voordat je klaar bent.
+    scenario: >-
+      Een documentenportaal laat gebruikers een bestandsnaam opgeven en leest dat bestand uit een vaste map. Iemand vraagt zich af wat er gebeurt met ../ in de naam.
+    objective: >-
+      Laat DocumentStore.Read alleen bestanden binnen de rootmap toe en gooi anders een ArgumentException.
+    hints:
+      - 'Wat gebeurt er met Path.Combine als het tweede deel een absoluut pad is, of ".." bevat?'
+      - Bepaal eerst het volledige, genormaliseerde pad met Path.GetFullPath voordat je iets controleert.
+      - 'Controleer daarna of het volledige pad met de rootmap begint. Let op: een naïeve StartsWith laat ook een zustermap met dezelfde beginletters door.'
+      - Vergelijk met de root plus een slotscheidingsteken en gebruik op Windows een hoofdletterongevoelige vergelijking.

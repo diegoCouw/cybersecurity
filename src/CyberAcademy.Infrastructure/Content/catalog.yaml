@@ -301,6 +301,36 @@ modules:
         syncMode: Manual
         xp: 100
         skills: [asvs, secure-csharp]
+      - id: m3-code-sqli
+        kind: Challenge
+        platform: Academy
+        title: "Code-opdracht 1: herstel de SQL injection"
+        description: Herstel een kwetsbare zoekfunctie in C# met een parameterized query. Je werkt in je eigen IDE, de tests controleren je oplossing.
+        topic: SQL injection
+        difficulty: Intermediate
+        minutes: 45
+        xp: 100
+        skills: [sql-injection, secure-csharp]
+      - id: m3-code-password
+        kind: Challenge
+        platform: Academy
+        title: "Code-opdracht 2: veilige wachtwoordopslag"
+        description: Vervang onveilige wachtwoordopslag (SHA-256 zonder salt) door PBKDF2 met salt, en verifieer in constante tijd.
+        topic: Cryptografie
+        difficulty: Intermediate
+        minutes: 60
+        xp: 120
+        skills: [crypto-tls, authn-authz, secure-csharp]
+      - id: m3-code-path
+        kind: Challenge
+        platform: Academy
+        title: "Code-opdracht 3: path traversal voorkomen"
+        description: Laat een documentenlezer alleen bestanden binnen één map toe, ook bij tricks met .. en absolute paden.
+        topic: Input validatie
+        difficulty: Intermediate
+        minutes: 45
+        xp: 100
+        skills: [secure-csharp, access-control]
       - id: m3-quiz
         kind: Quiz
         platform: Academy

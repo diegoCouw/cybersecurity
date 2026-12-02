@@ -30,6 +30,11 @@ else
         <p>@view.Scenario</p>
         <h2>Opdracht</h2>
         <p>@view.Objective</p>
+        @if (view.Instructions is not null)
+        {
+            <h2>Zo werk je eraan</h2>
+            <p class="instructions" style="white-space: pre-line">@view.Instructions</p>
+        }
         @if (view.LabUrl is not null)
         {
             <p class="meta">Start eerst de testapp (zie <code>labs/VulnerableShop/README.md</code>) en open dan
