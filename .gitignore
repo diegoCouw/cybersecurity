@@ -10,3 +10,4 @@ TestResults/
 .env
 appsettings.*.local.json
 secrets.json
+logs/

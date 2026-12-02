@@ -9,9 +9,12 @@ public sealed class AcademyFactory : WebApplicationFactory<Program>
 {
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"academy-test-{Guid.NewGuid():N}.db");
 
+    public string LogDirectory { get; } = Path.Combine(Path.GetTempPath(), $"academy-logs-{Guid.NewGuid():N}");
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Academy", $"Data Source={_dbPath}");
+        builder.UseSetting("Serilog:WriteTo:0:Args:path", Path.Combine(LogDirectory, "academy-.log"));
     }
 
     public HttpClient CreateSecureClient() =>
@@ -26,6 +29,7 @@ public sealed class AcademyFactory : WebApplicationFactory<Program>
         base.Dispose(disposing);
         if (!disposing) return;
         SqliteConnection.ClearAllPools();
+        try { if (Directory.Exists(LogDirectory)) Directory.Delete(LogDirectory, recursive: true); } catch (IOException) { /* best effort cleanup */ }
         foreach (var path in new[] { _dbPath, _dbPath + "-shm", _dbPath + "-wal" })
         {
             try { File.Delete(path); } catch (IOException) { /* best effort cleanup */ }
