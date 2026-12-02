@@ -3,8 +3,11 @@ using CyberAcademy.Infrastructure;
 using CyberAcademy.Web.Components;
 using Serilog;
 
+// Startlogger: vangt ook fouten tijdens het opstarten op. Schrijft naar hetzelfde dagbestand als de hoofdlogger
+// (shared: true staat meerdere schrijvers toe) zodat een crash bij het starten niet alleen op de console staat.
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
+    .WriteTo.File("logs/academy-.log", rollingInterval: RollingInterval.Day, retainedFileCountLimit: 25, shared: true)
     .CreateBootstrapLogger();
 
 try
@@ -36,7 +39,8 @@ try
         await next();
     });
 
-    app.UseSerilogRequestLogging();
+    // Met preserveStaticLogger blijft Log.Logger de startlogger; daarom expliciet de hoofdlogger gebruiken.
+    app.UseSerilogRequestLogging(options => options.Logger = app.Services.GetRequiredService<Serilog.ILogger>());
     app.UseHttpsRedirection();
     app.UseAntiforgery();
     app.MapStaticAssets();
