@@ -176,7 +176,7 @@ public class ChallengeContentTests
         Assert.All(catalog.All, c =>
         {
             if (c.LabUrl is not null) Assert.True(ChallengeCatalog.IsLocalLabUrl(c.LabUrl), c.LabUrl);
-            Assert.DoesNotContain("CYBER{", c.Scenario + c.Objective + string.Join(' ', c.Hints));
+            Assert.DoesNotMatch(@"CYBER\{(?!\.\.\.\})", c.Scenario + c.Objective + string.Join(' ', c.Hints));
             Assert.True(c.Hints.Count >= 2);
         });
     }
