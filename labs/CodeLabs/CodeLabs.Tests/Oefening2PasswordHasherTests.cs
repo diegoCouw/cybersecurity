@@ -37,7 +37,7 @@ public sealed class Oefening2PasswordHasherTests(ITestOutputHelper output)
     public void StoredValue_IsNotAPlainFastHash()
     {
         var plain = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("wachtwoord")));
-        Assert.NotEqual(plain, PasswordHasher.Hash("wachtwoord"), ignoreCase: true);
+        Assert.NotEqual(plain.ToLowerInvariant(), PasswordHasher.Hash("wachtwoord").ToLowerInvariant());
     }
 
     [Fact, Trait("Category", "Security")]
