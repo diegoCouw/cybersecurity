@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Exact gepind op de versies die CI op 2026-12-02 oploste. Dependabot stelt updates voor. -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.0" />
     <PackageVersion Include="YamlDotNet" Version="18.1.0" />
