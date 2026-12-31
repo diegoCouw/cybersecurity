@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # Microsoft.Data.Sqlite moet in de pas lopen met Microsoft.EntityFrameworkCore.Sqlite.
+      # Een major update komt pas in beeld als EF Core zelf meegaat; dan trekken we ze samen op.
+      - dependency-name: "Microsoft.Data.Sqlite"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

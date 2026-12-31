@@ -14,3 +14,4 @@ Zwakke punten en acties. Status: Open / Bezig / Opgelost.
 | 2026-12-31 | Examenwijziging | SC-300 wordt op 2027-01-26 bijgewerkt in het Engels | Studiegids opnieuw vergelijken in S128 | Open | |
 | 2026-12-31 | Labs | Security Copilot (S165) is mogelijk te duur om zelf te oefenen | Alternatief vastleggen of werkgeveromgeving vragen | Open | |
 | 2026-12-31 | Academy-app | De catalogus in de app kent nog geen inhoud voor de nieuwe modules M4 tot en met M11 | Catalogus later uitbreiden; agenda.md is tot die tijd leidend | Open | |
+| 2026-12-31 | Afhankelijkheden | Microsoft.Data.Sqlite liep uit de pas met Microsoft.EntityFrameworkCore.Sqlite | Versies gelijkgetrokken op 10.0.16 en major updates genegeerd in Dependabot tot EF Core meegaat | Opgelost | 2026-12-31 |
