@@ -6,7 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Exact gepind. Dependabot stelt updates voor; veiligheidsupdates krijgen voorrang. -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
     <!-- 18.1.2 is de eerste gepatchte versie voor GHSA-r5w3-c3gf-w53h (CVE-2026-142212). -->
