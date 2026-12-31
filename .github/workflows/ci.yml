@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, "fase-*/**"]
-  pull_request:
     branches: [main]
+  # Elke pull request wordt gecontroleerd, ongeacht de branchnaam of de doelbranch.
+  pull_request:
 
 permissions:
   contents: read
