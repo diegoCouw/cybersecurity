@@ -31,7 +31,7 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 
 ## Afspraken
 
-De werkafspraken (onder andere: na elke sessie stelt Claude de vragen via een formulier) staan in [docs/afspraken.md](docs/afspraken.md).
+De audit van het leerplan (2026-12-31) staat in [docs/audit-leerplan-2026-12-31.md](docs/audit-leerplan-2026-12-31.md). De werkafspraken (onder andere: na elke sessie stelt Claude de vragen via een formulier) staan in [docs/afspraken.md](docs/afspraken.md).
 
 ## Regels
 
