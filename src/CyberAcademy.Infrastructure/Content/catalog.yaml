@@ -29,9 +29,9 @@ skills:
 
 modules:
   - id: m0-start
-    title: Start
+    title: M0 Start
     order: 0
-    goal: Accounts en omgeving klaarzetten en een eerste gevoel voor de platformen krijgen.
+    goal: Accounts en omgeving klaarzetten en de Academy en VulnerableShop laten draaien.
     steps:
       - id: m0-thm-free-rooms
         kind: External
@@ -59,9 +59,9 @@ modules:
         skills: [security-fundamentals]
 
   - id: m1-fundamentals
-    title: Cybersecurity Fundamentals
+    title: M1 Fundamentals
     order: 1
-    goal: Netwerk, Linux, Windows, cryptografie en TLS begrijpen als basis voor alles hierna.
+    goal: Netwerk, Linux, Windows, Active Directory, cryptografie, TLS en threat modeling als basis voor alles hierna.
     steps:
       - id: m1-thm-presecurity
         kind: External
@@ -109,9 +109,9 @@ modules:
         skills: [networking, crypto-tls, authn-authz, linux, windows-security, security-fundamentals]
 
   - id: sc900
-    title: SC-900 Security, Compliance and Identity Fundamentals
-    order: 2
-    goal: Overzicht van het Microsoft-securityecosysteem en eerste certificering.
+    title: M4 Microsoft-ecosysteem en SC-900
+    order: 4
+    goal: Microsoft 365, Entra, Defender en Purview leren kennen en je eerste certificering halen.
     steps:
       - id: sc900-exam-page
         kind: External
@@ -128,8 +128,8 @@ modules:
         skills: [security-fundamentals, entra-id]
 
   - id: m2-web-security
-    title: Web Application Security
-    order: 3
+    title: M2 Web Application Security
+    order: 2
     goal: Kwetsbaarheden herkennen en uitbuiten in veilige labs, en weten hoe je ze voorkomt.
     steps:
       - id: m2-ps-getting-started
@@ -294,8 +294,8 @@ modules:
         skills: [sql-injection, xss, csrf, access-control, jwt, oauth-oidc, api-security, authn-authz, secure-csharp]
 
   - id: m3-secure-dev
-    title: Secure Software Development
-    order: 4
+    title: M3 Secure Development in .NET
+    order: 3
     goal: Veilig coderen in C# en ASP.NET Core en je eigen werk kunnen beoordelen.
     steps:
       - id: m3-aspnet-security
@@ -374,9 +374,9 @@ modules:
         skills: [secure-csharp, access-control, sql-injection, devsecops, asvs, crypto-tls]
 
   - id: azure-foundation
-    title: Azure-fundament
+    title: M5 en M6 Azure-fundament en AZ-104
     order: 5
-    goal: Azure leren kennen en beheren voordat je het beveiligt.
+    goal: Azure leren bedienen en beheren, met CLI, PowerShell en Bicep, tot en met het AZ-104-examen.
     steps:
       - id: az900-exam-page
         kind: External
@@ -406,9 +406,9 @@ modules:
         skills: [azure-basics, azure-security]
 
   - id: sc300
-    title: SC-300 Identity and Access Administrator
+    title: M7 en M8 KQL, identity en SC-300
     order: 6
-    goal: Entra ID, Conditional Access, PIM en workload identities beheersen.
+    goal: KQL en Log Analytics, daarna Entra ID in de volle breedte tot en met het SC-300-examen.
     steps:
       - id: sc300-exam-page
         kind: External
@@ -425,9 +425,9 @@ modules:
         skills: [entra-id, authn-authz, oauth-oidc]
 
   - id: sc500
-    title: SC-500 Cloud and AI Security Engineer
-    order: 7
-    goal: Azure-workloads end-to-end beveiligen; opvolger van AZ-500.
+    title: M10 SC-500 Cloud and AI Security Engineer
+    order: 8
+    goal: Azure- en AI-workloads end-to-end beveiligen; opvolger van AZ-500.
     steps:
       - id: sc500-certifications-index
         kind: External
@@ -457,9 +457,9 @@ modules:
         skills: [sentinel-defender]
 
   - id: m5-devsecops
-    title: DevSecOps
-    order: 8
-    goal: CI/CD en containers beveiligen met geautomatiseerde controles.
+    title: M9 DevSecOps en toeleveringsketen
+    order: 7
+    goal: CI/CD, containers en infrastructuur beveiligen met geautomatiseerde controles.
     steps:
       - id: m5-github-code-security
         kind: External

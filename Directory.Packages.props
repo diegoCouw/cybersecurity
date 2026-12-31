@@ -1,13 +1,19 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Nodig om een kwetsbaar pakket te vervangen dat alleen transitief binnenkomt (System.Text.Json). -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Exact gepind op de versies die CI op 2026-12-02 oploste. Dependabot stelt updates voor. -->
+    <!-- Exact gepind. Dependabot stelt updates voor; veiligheidsupdates krijgen voorrang. -->
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.0" />
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <!-- 18.1.2 is de eerste gepatchte versie voor GHSA-r5w3-c3gf-w53h (CVE-2026-142212). -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+    <!-- Transitief via Serilog/Microsoft.Extensions. 11.0.1 patcht GHSA-jhxf-6qff-p2jg (CVE-2026-128145)
+         en GHSA-mr7c-36pq-2g89 (CVE-2026-136570). -->
+    <PackageVersion Include="System.Text.Json" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />

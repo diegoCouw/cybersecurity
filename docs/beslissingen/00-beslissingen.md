@@ -55,3 +55,29 @@ Genomen op 2026-12-02 na jouw antwoorden. Wijzigen kan altijd; zeg het en ik pas
 | Zelfbeoordeling | Nieuwe tabel `SkillAssessments`, aangemaakt met `CREATE TABLE IF NOT EXISTS` bij het starten | Bestaande `academy.db` blijft werken zonder verwijderen; migraties blijven een werkpunt |
 | Aanbevelingen | Regelgebaseerd: afmaken wat bezig is, dan de eerste open module, daarbinnen laagste zelfbeoordeling en voorkennis in orde | Voorspelbaar en uitlegbaar, geen AI nodig |
 | Mastery | Aandeel van het XP-gewicht van afgeronde stappen per skill; 80% telt als beheerst, 50% ontgrendelt vervolgskills | Grote onderdelen wegen zwaarder dan kleine |
+
+## Herwerking van het leerplan (2026-12-31)
+
+Aanleiding: de audit in `docs/audit-leerplan-2026-12-31.md`.
+
+| Keuze | Besluit | Reden |
+|---|---|---|
+| Doorlooptijd | Van 11 naar ongeveer 24 maanden, 177 sessies | De oude 11 maanden gaven SC-300 25 uur en AZ-104 30 uur. Dat was niet haalbaar met jouw startpunt. Jij gaf 18 tot 24 maanden vrij. |
+| Beide doelen volledig | Certificaten én praktijk, geen van beide ingekort | Jouw expliciete instructie. Praktische kennis wordt niet geschrapt omdat ze niet op een examen staat. |
+| Microsoft 365 als eigen module | Nieuwe module M4 vóór SC-900 | Meer dan de helft van SC-900 gaat over Defender XDR en Purview, en M365 komt terug in SC-300 en SC-500 |
+| Voorkennisketen | AD DS in M1, PowerShell in M5, KQL in M7, allemaal vóór de examens die ze eisen | De SC-300-studiegids noemt AD DS, PowerShell en KQL bij name als verwachte voorkennis |
+| Consolidatieweken | Elke zevende week geen nieuwe stof | Het oude plan beloofde lichtere weken maar plande ze niet in |
+| Reserve na examens | S90, S130 en S170 | Het oude plan had geen ruimte voor een herkansing |
+| Examenboeking | Op score, niet op sessienummer | Loste de tegenspraak op tussen agenda en aandachtspunten |
+| Kostenmarkering | Elke sessie krijgt gratis, kosten mogelijk of proeftenant | Voorkomt dat een lab gepland staat zonder omgeving of budget |
+| Agendaformaat | Ongewijzigd: dezelfde kolommen en module-koppen | De Academy-app leest `agenda.md`; het formaat mocht niet breken |
+| Sessielijst genereren | De agenda wordt uit één bronlijst gegenereerd | 177 sessies met de hand nummeren geeft fouten in weeknummers en verwijzingen |
+
+## Beveiligingsupdate afhankelijkheden (2026-12-31)
+
+| Pakket | Van | Naar | Advies |
+|---|---|---|---|
+| YamlDotNet | 18.1.0 | 18.1.2 | GHSA-r5w3-c3gf-w53h (CVE-2026-142212) |
+| System.Text.Json (transitief) | 11.0.0 | 11.0.1 | GHSA-jhxf-6qff-p2jg (CVE-2026-128145) en GHSA-mr7c-36pq-2g89 (CVE-2026-136570) |
+
+`CentralPackageTransitivePinningEnabled` staat aan, zodat een transitief pakket ook echt vervangen wordt. De audit in NuGet is niet onderdrukt: `TreatWarningsAsErrors` en `NuGetAudit` blijven ongewijzigd.
