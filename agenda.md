@@ -2,7 +2,7 @@
 
 Elke sessie is **ongeveer 2,5 uur**. Bij 5 uur per week zijn dat twee sessies. Jij plant ze zelf: vul **Gepland** en **Gedaan** in, of meld het mij en ik doe het.
 
-**177 sessies, ongeveer 442 uur.** Elke zevende week is een consolidatieweek zonder nieuwe stof: herhalen, werkpunten bijwerken, uitloop opvangen. Met dat ritme loopt het traject over ongeveer **104 weken, zo'n 23 maanden**. Dat is bewust ruimer dan het oude plan van 11 maanden; zie `docs/leertraject.md` voor de onderbouwing en voor wat je kunt schrappen als je sneller wilt.
+**177 sessies, ongeveer 442 uur.** Elke zevende week is een consolidatieweek zonder nieuwe stof: herhalen, werkpunten bijwerken, uitloop opvangen. Met dat ritme loopt het traject over ongeveer **104 weken, ongeveer 24 maanden**. Dat is bewust ruimer dan het oude plan van 11 maanden; zie `docs/leertraject.md` voor de onderbouwing en voor wat je kunt schrappen als je sneller wilt.
 
 De kolom *Wk* is de voorgestelde weekvolgorde, geen kalenderweek. De bron vermeldt tussen haakjes of een sessie **(gratis)** is, **(kosten mogelijk)** heeft in Azure, of een **(proeftenant)** nodig heeft. Lees `docs/labs-en-licenties.md` vóór je aan M4 begint: daar staat wanneer je welke proefomgeving aanzet en hoe je de kosten beperkt.
 

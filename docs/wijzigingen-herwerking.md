@@ -8,7 +8,7 @@
 |---|---|---|
 | Sessies | 93 | 177 |
 | Studie-uren | 232 | 442 |
-| Doorlooptijd | 47 weken (11 maanden) | 103 weken (ongeveer 24 maanden) |
+| Doorlooptijd | 47 weken (11 maanden) | 104 weken (ongeveer 24 maanden) |
 | Modules | 10 | 12 |
 | Consolidatieweken | 0 (wel beloofd, niet ingepland) | elke 7e week |
 | Reserve na een examen | geen | 3 sessies (S90, S130, S170) |

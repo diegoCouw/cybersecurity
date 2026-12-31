@@ -70,7 +70,7 @@ Bewuste herhaling die blijft: elke module eindigt met consolidatie, en elke zeve
 
 ## 6. Is de planning realistisch binnen 5 uur per week?
 
-177 sessies van 2,5 uur is 442 uur. Bij twee sessies per week en elke zevende week vrij komt dat uit op 103 weken, bijna 24 maanden. Dat past binnen de 18 tot 24 maanden die je noemde, maar het zit aan de bovenkant.
+177 sessies van 2,5 uur is 442 uur. Bij twee sessies per week en elke zevende week vrij komt dat uit op 104 weken, bijna 24 maanden. Dat past binnen de 18 tot 24 maanden die je noemde, maar het zit aan de bovenkant.
 
 Risico's en wat ertegen staat:
 - **Uitloop:** elke zevende week is leeg en vangt een gemiste week op.
