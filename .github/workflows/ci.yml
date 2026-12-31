@@ -39,7 +39,7 @@ jobs:
     name: VulnerableShop in Docker
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build en start de lab-app
         run: docker compose -f labs/VulnerableShop/docker-compose.yml up -d --build
       - name: Wacht op /health
