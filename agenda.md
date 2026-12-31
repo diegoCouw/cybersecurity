@@ -8,7 +8,12 @@ De kolom *Wk* is de voorgestelde weekvolgorde, geen kalenderweek. De bron vermel
 
 Externe cursusinhoud wordt hier niet overgenomen, alleen verwijzingen. Exacte Microsoft Learn-modules haal ik uit de actuele studiegids vlak vóór het bijhorende blok, omdat examens vaak wijzigen.
 
-Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
+Een 🔔 markeert een moment waarop je iets moet melden. Er zijn twee soorten:
+
+- **🔔 Signaal**: er is een beslissing te nemen, bijvoorbeeld over betaalde cursussen, een testomgeving of het labbudget. Staat uitgewerkt in `docs/aandachtspunten.md`.
+- **🔔 Bijwerken**: hier moet het plan zelf aangevuld worden. Meld het bij mij vóór je begint, dan haal ik de actuele studiegids erbij, vul ik de exacte Microsoft Learn-modules in en breid ik de Academy-catalogus uit voor die module. Studiegidsen wijzigen een paar keer per jaar, dus dat gebeurt bewust pas vlak voor het blok en niet nu.
+
+Je hoeft dit niet te onthouden: ik controleer `docs/aandachtspunten.md` telkens als je een sessie meldt en zeg het dan zelf.
 
 
 
@@ -78,7 +83,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S43 | 25 | Testomgeving opzetten: Microsoft 365-proeftenant met Entra ID. Noteer de vervaldatum. 🔔 Signaal: vraag je werkgever naar een leer- of developertenant (zie docs/labs-en-licenties.md) | Microsoft 365 Developer Program of E5-proef (proeftenant) | Tenant gereed, vervaldatum genoteerd |  |  |  |
+| S43 | 25 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Testomgeving opzetten: Microsoft 365-proeftenant met Entra ID. Noteer de vervaldatum. 🔔 Signaal: vraag je werkgever naar een leer- of developertenant (zie docs/labs-en-licenties.md) | Microsoft 365 Developer Program of E5-proef (proeftenant) | Tenant gereed, vervaldatum genoteerd |  |  |  |
 | S44 | 25 | SC-900 domein 1 (10-15%): shared responsibility, defense in depth, Zero Trust, versleuteling en hashing, GRC, identiteitsconcepten, directory services en federatie | Microsoft Learn SC-900-leerpad (gratis) | Notities |  |  |  |
 | S45 | 26 | SC-900 domein 2 deel 1 (25-30%): Microsoft Entra ID, identiteitstypen inclusief workload identities, hybride identiteit | Microsoft Learn SC-900 + eigen proeftenant (proeftenant) | Notities en rondleiding in de tenant |  |  |  |
 | S46 | 26 | SC-900 domein 2 deel 2: authenticatiemethoden, MFA, wachtwoordbeleid en -bescherming | Microsoft Learn SC-900 + proeftenant (proeftenant) | MFA aangezet in de proeftenant |  |  |  |
@@ -97,7 +102,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S57 | 33 | Cloudconcepten op AZ-900-niveau: servicemodellen, regio's, availability zones, subscriptions, resource groups, shared responsibility | Microsoft Learn Azure Fundamentals (gratis) | Notities |  |  |  |
+| S57 | 33 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Cloudconcepten op AZ-900-niveau: servicemodellen, regio's, availability zones, subscriptions, resource groups, shared responsibility | Microsoft Learn Azure Fundamentals (gratis) | Notities |  |  |  |
 | S58 | 33 | Azure-account aanmaken, kostenbeheer inrichten: budget, kostenalarm, spending limit, tags voor kostentoewijzing. 🔔 Signaal: stem met je werkgever af wie de labkosten draagt | Azure-portaal (kosten mogelijk) | Budget en alarm ingesteld, screenshot in resultaten/ |  |  |  |
 | S59 | 34 | Azure CLI: resources maken, opvragen en opruimen vanaf de opdrachtregel | Microsoft-documentatie Azure CLI (kosten mogelijk) | Scriptje in resultaten/ |  |  |  |
 | S60 | 34 | PowerShell-basis voor beheer: pipeline, objecten, filters, scripts. Voorkennis die AZ-104 en SC-300 expliciet verwachten | Microsoft Learn PowerShell (gratis) | Oefeningen in resultaten/ |  |  |  |
@@ -114,7 +119,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S69 | 40 | AZ-104 domein 1 (20-25%): Entra-gebruikers en groepen beheren, inclusief bulkbewerkingen met PowerShell | Microsoft Learn AZ-104 https://learn.microsoft.com/en-us/certifications/resources/study-guides/az-104 (proeftenant) | Lab gedaan |  |  |  |
+| S69 | 40 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. AZ-104 domein 1 (20-25%): Entra-gebruikers en groepen beheren, inclusief bulkbewerkingen met PowerShell | Microsoft Learn AZ-104 https://learn.microsoft.com/en-us/certifications/resources/study-guides/az-104 (proeftenant) | Lab gedaan |  |  |  |
 | S70 | 40 | AZ-104 domein 1: toegang tot Azure-resources, ingebouwde en custom rollen, roltoewijzingen | Microsoft Learn AZ-104 (kosten mogelijk) | Custom rol gemaakt |  |  |  |
 | S71 | 41 | AZ-104 domein 1: subscriptions en governance, policy, locks, management groups, kostenbeheer | Microsoft Learn AZ-104 (kosten mogelijk) | Lab gedaan |  |  |  |
 | S72 | 41 | AZ-104 domein 2 (15-20%): storage accounts, soorten, redundantie en replicatie | Microsoft Learn AZ-104 (kosten mogelijk) | Lab gedaan |  |  |  |
@@ -141,7 +146,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S91 | 53 | KQL-basis: where, project, summarize, extend, sorteren en tijdfilters | Microsoft Learn KQL + Log Analytics demo-omgeving (gratis) | Query's in resultaten/ |  |  |  |
+| S91 | 53 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. KQL-basis: where, project, summarize, extend, sorteren en tijdfilters | Microsoft Learn KQL + Log Analytics demo-omgeving (gratis) | Query's in resultaten/ |  |  |  |
 | S92 | 53 | KQL gevorderd: join, union, parse, make-series, functies en materialized views | Microsoft Learn KQL (gratis) | Query's in resultaten/ |  |  |  |
 | S93 | 54 | Log Analytics: workspaces, tabellen, retentie en wat ingestie kost | Microsoft-documentatie (kosten mogelijk) | Workspace gemaakt, kosten begrepen |  |  |  |
 | S94 | 54 | Diagnostic settings: Entra-aanmeld- en auditlogs naar Log Analytics, storage en Event Hubs | Microsoft-documentatie (proeftenant) | Diagnostics ingesteld |  |  |  |
@@ -152,7 +157,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S97 | 57 | Tenantbeheer: tenantproperties, gebruikers-, groeps- en apparaatinstellingen, company branding, domeinen | Microsoft Learn SC-300 https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-300/ (proeftenant) | Lab gedaan |  |  |  |
+| S97 | 57 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Let vooral op de SC-300-update van 2027-01-26. Tenantbeheer: tenantproperties, gebruikers-, groeps- en apparaatinstellingen, company branding, domeinen | Microsoft Learn SC-300 https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-300/ (proeftenant) | Lab gedaan |  |  |  |
 | S98 | 57 | Entra-rollen: ingebouwd en custom, effectieve permissies, administratieve eenheden en custom security attributes | Microsoft Learn SC-300 (proeftenant) | Lab gedaan |  |  |  |
 | S99 | 58 | Gebruikers en groepen: levenscyclus, dynamische groepen, licenties toewijzen en rapporteren | Microsoft Learn SC-300 (proeftenant) | Lab gedaan |  |  |  |
 | S100 | 58 | Bulkbewerkingen met het Entra-beheercentrum en Microsoft Graph PowerShell | Microsoft Learn SC-300 (proeftenant) | Script in resultaten/ |  |  |  |
@@ -183,7 +188,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 | S125 | 73 | Identiteitsactiviteit monitoren: aanmeld-, audit- en provisioninglogs, diagnostic settings, KQL-query's, workbooks en Identity Secure Score | Microsoft Learn SC-300 + wat je in M7 leerde (proeftenant) | Query's en workbook in resultaten/ |  |  |  |
 | S126 | 73 | Samenhangend lab: bouw Conditional Access, PIM en een access package samen in je proeftenant en documenteer het ontwerp | Eigen lab (proeftenant) | Documentatie in resultaten/ |  |  |  |
 | S127 | 74 | SC-300 oefenexamen 1 en gaten dichten per domein | Practice Assessment via AI Skills Navigator (gratis) | Score per domein |  |  |  |
-| S128 | 74 | SC-300 oefenexamen 2. Controleer of de examenversie is bijgewerkt voor je boekt | Practice Assessment + examenpagina (gratis) | Score |  |  |  |
+| S128 | 74 | SC-300 oefenexamen 2. 🔔 Bijwerken: meld dit, dan vergelijk ik de actuele studiegids met de agenda voor je boekt | Practice Assessment + examenpagina (gratis) | Score |  |  |  |
 | S129 | 75 | SC-300 examen (100 minuten) | Pearson VUE (kosten: werkgever betaalt) | Behaald, score |  |  |  |
 | S130 | 75 | Consolidatie en reserve: herkansing of gaten dichten | Eigen keuze (gratis) | Werkpunten bijgewerkt |  |  |  |
 
@@ -191,7 +196,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S131 | 76 | GitHub Actions: workflows, permissies zo klein mogelijk, acties vastpinnen op SHA, environments | GitHub-documentatie (gratis) | Pipeline in de repo |  |  |  |
+| S131 | 76 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. GitHub Actions: workflows, permissies zo klein mogelijk, acties vastpinnen op SHA, environments | GitHub-documentatie (gratis) | Pipeline in de repo |  |  |  |
 | S132 | 76 | Secrets in CI en federatieve aanmelding met OIDC naar Azure zonder opgeslagen secrets | GitHub- en Microsoft-documentatie (kosten mogelijk) | Pipeline die zonder secret naar Azure deployt |  |  |  |
 | S133 | 78 | SAST: CodeQL op je eigen repo, bevindingen beoordelen en vals-positieven afhandelen | GitHub-documentatie (gratis) | Scanrapport in resultaten/ |  |  |  |
 | S134 | 78 | SCA en SBOM: Dependabot, OWASP Dependency-Check, een SBOM publiceren bij je build | GitHub- en OWASP-documentatie (gratis) | Scanrapport en SBOM |  |  |  |
@@ -206,7 +211,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S141 | 82 | SC-500 domein 1 (20-25%): Key Vault uitrollen en instellen, RBAC versus access policies. 🔔 Signaal: controleer welk oefenmateriaal en welke Defender-proefperiodes er nu zijn (zie docs/aandachtspunten.md) | Microsoft Learn SC-500 https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500 (kosten mogelijk) | Lab gedaan |  |  |  |
+| S141 | 82 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. SC-500 domein 1 (20-25%): Key Vault uitrollen en instellen, RBAC versus access policies. 🔔 Signaal: controleer welk oefenmateriaal en welke Defender-proefperiodes er nu zijn (zie docs/aandachtspunten.md) | Microsoft Learn SC-500 https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500 (kosten mogelijk) | Lab gedaan |  |  |  |
 | S142 | 82 | Key Vault beveiligen: firewall, private endpoint, sleutels, secrets en certificaten beheren, automatische rotatie, Defender for Key Vault | Microsoft Learn SC-500 (kosten mogelijk) | Lab gedaan |  |  |  |
 | S143 | 83 | Managed identity voor een .NET-app naar Key Vault, zonder secrets in configuratie | Eigen lab + Microsoft-documentatie (kosten mogelijk) | Code en notitie in resultaten/ |  |  |  |
 | S144 | 83 | Toegang beveiligen met Entra ID vanuit SC-500-invalshoek: PIM, Conditional Access ook voor workload identities, authenticatiemethoden, OAuth-permissies en consent | Microsoft Learn SC-500 (proeftenant) | Lab gedaan |  |  |  |
@@ -232,7 +237,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 | S164 | 95 | Sentinel deel 3: analytics rules, automation rules en playbooks. Purview Audit raadplegen in Defender XDR | Microsoft Learn SC-500 (kosten mogelijk) | Detectie gemaakt op basis van je KQL uit M7 |  |  |  |
 | S165 | 96 | Microsoft Security Copilot: workspaces instellen, permissies en rollen, plugins, Microsoft- en Security Store-agents, promptbooks | Microsoft Learn SC-500 (kosten mogelijk) | Notitie en lab of rondleiding |  |  |  |
 | S166 | 96 | Samenhangend lab: harden een Azure-omgeving met Bicep, Defender for Cloud en Sentinel, en toon het verschil voor en na | Eigen lab (kosten mogelijk) | Documentatie in resultaten/ |  |  |  |
-| S167 | 97 | SC-500 oefenexamen 1 en gaten dichten per domein. Controleer eerst welk oefenmateriaal er dan officieel bestaat | Officieel oefenexamen indien beschikbaar, anders een alternatief uit docs/aandachtspunten.md (kosten mogelijk) | Score per domein |  |  |  |
+| S167 | 97 | SC-500 oefenexamen 1 en gaten dichten per domein. 🔔 Bijwerken: meld dit, dan controleer ik welk oefenmateriaal er dan officieel bestaat en vergelijk ik de studiegids met de agenda | Officieel oefenexamen indien beschikbaar, anders een alternatief uit docs/aandachtspunten.md (kosten mogelijk) | Score per domein |  |  |  |
 | S168 | 97 | SC-500 oefenexamen 2 en laatste gaten dichten | Oefenexamen (kosten mogelijk) | Score |  |  |  |
 | S169 | 99 | SC-500 examen (ongeveer 120 minuten) | Pearson VUE (kosten: werkgever betaalt) | Behaald, score |  |  |  |
 | S170 | 99 | Consolidatie en reserve: herkansing of gaten dichten | Eigen keuze (gratis) | Werkpunten bijgewerkt |  |  |  |
@@ -241,7 +246,7 @@ Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
 
 | ID | Wk | Wat te doen | Bron | Vastleggen | Gepland | Gedaan | Notitie |
 |---|---|---|---|---|---|---|---|
-| S171 | 100 | Capstone deel 1: threat model van een realistische applicatie met STRIDE en een risicobeoordeling | Eigen werk (gratis) | Threat model in docs/ |  |  |  |
+| S171 | 100 | 🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Capstone deel 1: threat model van een realistische applicatie met STRIDE en een risicobeoordeling | Eigen werk (gratis) | Threat model in docs/ |  |  |  |
 | S172 | 100 | Capstone deel 2: bouw een beveiligde API met Entra-authenticatie, autorisatiebeleid en managed identity | Eigen werk (kosten mogelijk) | Code in de repo |  |  |  |
 | S173 | 101 | Capstone deel 3: pipeline met SAST, SCA, DAST en IaC-scan rond die API | Eigen werk (gratis) | Pipeline groen |  |  |  |
 | S174 | 101 | Capstone deel 4: detectie en monitoring voor je eigen applicatie in Sentinel | Eigen werk (kosten mogelijk) | Detectieregels in resultaten/ |  |  |  |

@@ -38,7 +38,7 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 1. Je doet een sessie uit `agenda.md` en vult de datum in.
 2. Je zegt mij kort wat je deed en hoe het ging ("S07 klaar, 3/5 SQLi-labs, UNION-aanvallen nog moeilijk").
 3. Ik werk logboek, resultaten, werkpunten en agenda bij en pas de volgende sessies aan als nodig.
-4. Bij elke sessie-update controleer ik `docs/aandachtspunten.md` en meld ik als een signaalmoment (🔔) aan de beurt is.
+4. Bij elke sessie-update controleer ik `docs/aandachtspunten.md` en meld ik als een 🔔-moment aan de beurt is. Dat is er in twee soorten: **Signaal** (er is een beslissing te nemen) en **Bijwerken** (het plan moet aangevuld worden met de actuele studiegids en met inhoud in de app). De volledige lijst staat in `docs/aandachtspunten.md`.
 
 ## Afspraken
 
