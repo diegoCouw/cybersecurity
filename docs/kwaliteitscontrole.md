@@ -123,6 +123,6 @@ Deze blijven open en horen in `werkpunten.md`:
 2. **Het officiële oefenexamen voor SC-500 bestaat mogelijk nog niet.** Controleren in S141 en S167.
 3. **SC-300 wordt op 2027-01-26 bijgewerkt in het Engels.** De agenda is gebaseerd op de versie van 2026-10-28. Opnieuw controleren in S128.
 4. **Security Copilot (S165) is mogelijk niet zelf te oefenen.** Alternatief vastleggen.
-5. **De Academy-app kent nog geen inhoud voor de nieuwe modules M4 tot en met M11.** De agenda is leidend; de catalogus in de app volgt later. Dit staat als werkpunt genoteerd.
+5. **De Academy-app kent nog geen inhoud voor de nieuwe modules M4 tot en met M11.** De agenda is leidend; de catalogus in de app volgt per module. De momenten waarop dat moet gebeuren staan als **🔔 Bijwerken** in de agenda en in `docs/aandachtspunten.md` paragraaf 0.
 6. **Migraties in plaats van `CREATE TABLE IF NOT EXISTS`** blijft openstaan als technisch werkpunt.
 7. **GitHub Actions staan op versietags, niet op SHA.** Wordt opgelost in S129, waar dat precies de leerstof is.

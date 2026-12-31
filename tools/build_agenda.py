@@ -28,7 +28,12 @@ De kolom *Wk* is de voorgestelde weekvolgorde, geen kalenderweek. De bron vermel
 
 Externe cursusinhoud wordt hier niet overgenomen, alleen verwijzingen. Exacte Microsoft Learn-modules haal ik uit de actuele studiegids vlak vóór het bijhorende blok, omdat examens vaak wijzigen.
 
-Een 🔔 markeert een signaalmoment uit `docs/aandachtspunten.md`.
+Een 🔔 markeert een moment waarop je iets moet melden. Er zijn twee soorten:
+
+- **🔔 Signaal**: er is een beslissing te nemen, bijvoorbeeld over betaalde cursussen, een testomgeving of het labbudget. Staat uitgewerkt in `docs/aandachtspunten.md`.
+- **🔔 Bijwerken**: hier moet het plan zelf aangevuld worden. Meld het bij mij vóór je begint, dan haal ik de actuele studiegids erbij, vul ik de exacte Microsoft Learn-modules in en breid ik de Academy-catalogus uit voor die module. Studiegidsen wijzigen een paar keer per jaar, dus dat gebeurt bewust pas vlak voor het blok en niet nu.
+
+Je hoeft dit niet te onthouden: ik controleer `docs/aandachtspunten.md` telkens als je een sessie meldt en zeg het dan zelf.
 
 """
 

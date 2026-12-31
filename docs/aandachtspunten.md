@@ -1,6 +1,32 @@
 # Aandachtspunten en signaalmomenten
 
-**Bijgewerkt:** 2026-12-31. In `agenda.md` staat een 🔔 bij de sessies waar een signaal hoort. **Ik controleer dit bestand telkens als je een sessie meldt** en zeg het dan expliciet.
+**Bijgewerkt:** 2026-12-31. In `agenda.md` staat een 🔔 bij de sessies die iets van je vragen. **Ik controleer dit bestand telkens als je een sessie meldt** en zeg het dan expliciet, dus je hoeft het niet te onthouden.
+
+Er zijn twee soorten 🔔:
+
+- **🔔 Signaal**: er is een beslissing te nemen. Zie paragraaf 1 tot en met 5 hieronder.
+- **🔔 Bijwerken**: het plan zelf moet aangevuld worden. Zie paragraaf 0 hieronder.
+
+## 0. Bijwerkmomenten: wanneer het plan aangevuld moet worden
+
+De agenda beschrijft per sessie wát je doet, maar niet welke exacte Microsoft Learn-modules je volgt. Dat is bewust: studiegidsen wijzigen een paar keer per jaar, dus die lijst wordt pas vlak voor het blok opgehaald. Hetzelfde geldt voor de catalogus in de Academy-app, die nog geen inhoud heeft voor de modules M4 tot en met M11.
+
+**Meld het bij mij als je bij een van deze sessies komt, vóór je begint:**
+
+| Sessie | Wat ik dan doe |
+|---|---|
+| **S43** (start M4) | Actuele SC-900-studiegids ophalen, exacte Learn-modules invullen, Academy-catalogus voor M4 aanvullen. Plus de beslissing over de tenantroute. |
+| **S57** (start M5) | Azure-fundament aanvullen met actuele Learn-modules en de huidige voorwaarden van het gratis Azure-account. |
+| **S69** (start M6) | AZ-104-studiegids opnieuw vergelijken met de agenda en de modules invullen. |
+| **S91** (start M7) | KQL- en Log Analytics-materiaal aanvullen. |
+| **S97** (start M8) | SC-300-studiegids ophalen. **Let op: de Engelse versie wordt op 2027-01-26 bijgewerkt**, dus hier is een vergelijking echt nodig. |
+| **S128** (vóór het SC-300-examen) | Studiegids nog eens vergelijken met wat je geleerd hebt, vlak voor je boekt. |
+| **S131** (start M9) | DevSecOps-tooling verandert snel; actuele versies en alternatieven controleren. |
+| **S141** (start M10) | SC-500-studiegids ophalen en de Defender-proefperiodes plannen. |
+| **S167** (vóór het SC-500-examen) | Controleren welk oefenmateriaal er dan officieel bestaat. |
+| **S171** (start M11) | Capstone-opdracht concreet maken op basis van wat je inmiddels kunt. |
+
+Kom je bij zo'n sessie en meld je het niet, dan merk je het vanzelf: de sessie verwijst naar een studiegids in plaats van naar concrete modules. Maar het is minder werk als je het vooraf zegt.
 
 ## 1. Werkcode bekijken (nu: niet doen)
 

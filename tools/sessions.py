@@ -55,7 +55,7 @@ add(M3,"Threat model van je eigen Academy-app met STRIDE, daarna review van kwet
 add(M3,"Boss module 3: drie code-opdrachten zonder hints plus de quizzen Secure C# 1 en 2","Academy "+G,"Score in resultaten/")
 
 M4="M4 Microsoft-ecosysteem en SC-900"
-add(M4,"Testomgeving opzetten: Microsoft 365-proeftenant met Entra ID. Noteer de vervaldatum. 🔔 Signaal: vraag je werkgever naar een leer- of developertenant (zie docs/labs-en-licenties.md)","Microsoft 365 Developer Program of E5-proef "+T,"Tenant gereed, vervaldatum genoteerd")
+add(M4,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Testomgeving opzetten: Microsoft 365-proeftenant met Entra ID. Noteer de vervaldatum. 🔔 Signaal: vraag je werkgever naar een leer- of developertenant (zie docs/labs-en-licenties.md)","Microsoft 365 Developer Program of E5-proef "+T,"Tenant gereed, vervaldatum genoteerd")
 add(M4,"SC-900 domein 1 (10-15%): shared responsibility, defense in depth, Zero Trust, versleuteling en hashing, GRC, identiteitsconcepten, directory services en federatie","Microsoft Learn SC-900-leerpad "+G,"Notities")
 add(M4,"SC-900 domein 2 deel 1 (25-30%): Microsoft Entra ID, identiteitstypen inclusief workload identities, hybride identiteit","Microsoft Learn SC-900 + eigen proeftenant "+T,"Notities en rondleiding in de tenant")
 add(M4,"SC-900 domein 2 deel 2: authenticatiemethoden, MFA, wachtwoordbeleid en -bescherming","Microsoft Learn SC-900 + proeftenant "+T,"MFA aangezet in de proeftenant")
@@ -71,7 +71,7 @@ add(M4,"SC-900 oefenexamen en gaten dichten per domein","Microsoft Practice Asse
 add(M4,"SC-900 examen. Boek pas als je oefenexamens consequent 85% of meer halen","Pearson VUE (kosten: werkgever betaalt)","Behaald, score, link naar transcript")
 
 M5="M5 Azure-fundament, CLI en IaC"
-add(M5,"Cloudconcepten op AZ-900-niveau: servicemodellen, regio's, availability zones, subscriptions, resource groups, shared responsibility","Microsoft Learn Azure Fundamentals "+G,"Notities")
+add(M5,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Cloudconcepten op AZ-900-niveau: servicemodellen, regio's, availability zones, subscriptions, resource groups, shared responsibility","Microsoft Learn Azure Fundamentals "+G,"Notities")
 add(M5,"Azure-account aanmaken, kostenbeheer inrichten: budget, kostenalarm, spending limit, tags voor kostentoewijzing. 🔔 Signaal: stem met je werkgever af wie de labkosten draagt","Azure-portaal "+K,"Budget en alarm ingesteld, screenshot in resultaten/")
 add(M5,"Azure CLI: resources maken, opvragen en opruimen vanaf de opdrachtregel","Microsoft-documentatie Azure CLI "+K,"Scriptje in resultaten/")
 add(M5,"PowerShell-basis voor beheer: pipeline, objecten, filters, scripts. Voorkennis die AZ-104 en SC-300 expliciet verwachten","Microsoft Learn PowerShell "+G,"Oefeningen in resultaten/")
@@ -85,7 +85,7 @@ add(M5,"Samenhangend lab: een kleine .NET-app in Azure uitrollen met Bicep, daar
 add(M5,"Consolidatie module 5: herhaal M1 en M3, en toets of je Azure-basis zit","Academy en eigen notities "+G,"Werkpunten bijgewerkt")
 
 M6="M6 AZ-104 Azure Administrator"
-add(M6,"AZ-104 domein 1 (20-25%): Entra-gebruikers en groepen beheren, inclusief bulkbewerkingen met PowerShell","Microsoft Learn AZ-104 https://learn.microsoft.com/en-us/certifications/resources/study-guides/az-104 "+T,"Lab gedaan")
+add(M6,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. AZ-104 domein 1 (20-25%): Entra-gebruikers en groepen beheren, inclusief bulkbewerkingen met PowerShell","Microsoft Learn AZ-104 https://learn.microsoft.com/en-us/certifications/resources/study-guides/az-104 "+T,"Lab gedaan")
 add(M6,"AZ-104 domein 1: toegang tot Azure-resources, ingebouwde en custom rollen, roltoewijzingen","Microsoft Learn AZ-104 "+K,"Custom rol gemaakt")
 add(M6,"AZ-104 domein 1: subscriptions en governance, policy, locks, management groups, kostenbeheer","Microsoft Learn AZ-104 "+K,"Lab gedaan")
 add(M6,"AZ-104 domein 2 (15-20%): storage accounts, soorten, redundantie en replicatie","Microsoft Learn AZ-104 "+K,"Lab gedaan")
@@ -109,7 +109,7 @@ add(M6,"AZ-104 examen (ongeveer 100 tot 120 minuten)","Pearson VUE (kosten: werk
 add(M6,"Consolidatie en reserve: herkansing of gaten dichten na het examen","Eigen keuze "+G,"Werkpunten bijgewerkt")
 
 M7="M7 KQL, logging en monitoring"
-add(M7,"KQL-basis: where, project, summarize, extend, sorteren en tijdfilters","Microsoft Learn KQL + Log Analytics demo-omgeving "+G,"Query's in resultaten/")
+add(M7,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. KQL-basis: where, project, summarize, extend, sorteren en tijdfilters","Microsoft Learn KQL + Log Analytics demo-omgeving "+G,"Query's in resultaten/")
 add(M7,"KQL gevorderd: join, union, parse, make-series, functies en materialized views","Microsoft Learn KQL "+G,"Query's in resultaten/")
 add(M7,"Log Analytics: workspaces, tabellen, retentie en wat ingestie kost","Microsoft-documentatie "+K,"Workspace gemaakt, kosten begrepen")
 add(M7,"Diagnostic settings: Entra-aanmeld- en auditlogs naar Log Analytics, storage en Event Hubs","Microsoft-documentatie "+T,"Diagnostics ingesteld")
@@ -117,7 +117,7 @@ add(M7,"Workbooks, rapportage en Identity Secure Score","Microsoft-documentatie 
 add(M7,"Consolidatie: schrijf zelf drie detectiequery's op Entra-aanmeldlogs","Eigen lab "+T,"Query's in resultaten/")
 
 M8="M8 Identity deep dive en SC-300"
-add(M8,"Tenantbeheer: tenantproperties, gebruikers-, groeps- en apparaatinstellingen, company branding, domeinen","Microsoft Learn SC-300 https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-300/ "+T,"Lab gedaan")
+add(M8,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Let vooral op de SC-300-update van 2027-01-26. Tenantbeheer: tenantproperties, gebruikers-, groeps- en apparaatinstellingen, company branding, domeinen","Microsoft Learn SC-300 https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-300/ "+T,"Lab gedaan")
 add(M8,"Entra-rollen: ingebouwd en custom, effectieve permissies, administratieve eenheden en custom security attributes","Microsoft Learn SC-300 "+T,"Lab gedaan")
 add(M8,"Gebruikers en groepen: levenscyclus, dynamische groepen, licenties toewijzen en rapporteren","Microsoft Learn SC-300 "+T,"Lab gedaan")
 add(M8,"Bulkbewerkingen met het Entra-beheercentrum en Microsoft Graph PowerShell","Microsoft Learn SC-300 "+T,"Script in resultaten/")
@@ -148,12 +148,12 @@ add(M8,"Privileged Identity Management deel 2: Azure-resources in PIM, PIM voor 
 add(M8,"Identiteitsactiviteit monitoren: aanmeld-, audit- en provisioninglogs, diagnostic settings, KQL-query's, workbooks en Identity Secure Score","Microsoft Learn SC-300 + wat je in M7 leerde "+T,"Query's en workbook in resultaten/")
 add(M8,"Samenhangend lab: bouw Conditional Access, PIM en een access package samen in je proeftenant en documenteer het ontwerp","Eigen lab "+T,"Documentatie in resultaten/")
 add(M8,"SC-300 oefenexamen 1 en gaten dichten per domein","Practice Assessment via AI Skills Navigator "+G,"Score per domein")
-add(M8,"SC-300 oefenexamen 2. Controleer of de examenversie is bijgewerkt voor je boekt","Practice Assessment + examenpagina "+G,"Score")
+add(M8,"SC-300 oefenexamen 2. 🔔 Bijwerken: meld dit, dan vergelijk ik de actuele studiegids met de agenda voor je boekt","Practice Assessment + examenpagina "+G,"Score")
 add(M8,"SC-300 examen (100 minuten)","Pearson VUE (kosten: werkgever betaalt)","Behaald, score")
 add(M8,"Consolidatie en reserve: herkansing of gaten dichten","Eigen keuze "+G,"Werkpunten bijgewerkt")
 
 M9="M9 DevSecOps en toeleveringsketen"
-add(M9,"GitHub Actions: workflows, permissies zo klein mogelijk, acties vastpinnen op SHA, environments","GitHub-documentatie "+G,"Pipeline in de repo")
+add(M9,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. GitHub Actions: workflows, permissies zo klein mogelijk, acties vastpinnen op SHA, environments","GitHub-documentatie "+G,"Pipeline in de repo")
 add(M9,"Secrets in CI en federatieve aanmelding met OIDC naar Azure zonder opgeslagen secrets","GitHub- en Microsoft-documentatie "+K,"Pipeline die zonder secret naar Azure deployt")
 add(M9,"SAST: CodeQL op je eigen repo, bevindingen beoordelen en vals-positieven afhandelen","GitHub-documentatie "+G,"Scanrapport in resultaten/")
 add(M9,"SCA en SBOM: Dependabot, OWASP Dependency-Check, een SBOM publiceren bij je build","GitHub- en OWASP-documentatie "+G,"Scanrapport en SBOM")
@@ -165,7 +165,7 @@ add(M9,"Eindopdracht module 9: een veilige pipeline voor de Academy-repo met SAS
 add(M9,"Consolidatie module 9 en werkpunten bijwerken","Academy "+G,"Werkpunten bijgewerkt")
 
 M10="M10 SC-500 Cloud and AI Security Engineer"
-add(M10,"SC-500 domein 1 (20-25%): Key Vault uitrollen en instellen, RBAC versus access policies. 🔔 Signaal: controleer welk oefenmateriaal en welke Defender-proefperiodes er nu zijn (zie docs/aandachtspunten.md)","Microsoft Learn SC-500 https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500 "+K,"Lab gedaan")
+add(M10,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. SC-500 domein 1 (20-25%): Key Vault uitrollen en instellen, RBAC versus access policies. 🔔 Signaal: controleer welk oefenmateriaal en welke Defender-proefperiodes er nu zijn (zie docs/aandachtspunten.md)","Microsoft Learn SC-500 https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500 "+K,"Lab gedaan")
 add(M10,"Key Vault beveiligen: firewall, private endpoint, sleutels, secrets en certificaten beheren, automatische rotatie, Defender for Key Vault","Microsoft Learn SC-500 "+K,"Lab gedaan")
 add(M10,"Managed identity voor een .NET-app naar Key Vault, zonder secrets in configuratie","Eigen lab + Microsoft-documentatie "+K,"Code en notitie in resultaten/")
 add(M10,"Toegang beveiligen met Entra ID vanuit SC-500-invalshoek: PIM, Conditional Access ook voor workload identities, authenticatiemethoden, OAuth-permissies en consent","Microsoft Learn SC-500 "+T,"Lab gedaan")
@@ -191,13 +191,13 @@ add(M10,"Sentinel deel 2: syslog en CEF, data collection rules, Windows-beveilig
 add(M10,"Sentinel deel 3: analytics rules, automation rules en playbooks. Purview Audit raadplegen in Defender XDR","Microsoft Learn SC-500 "+K,"Detectie gemaakt op basis van je KQL uit M7")
 add(M10,"Microsoft Security Copilot: workspaces instellen, permissies en rollen, plugins, Microsoft- en Security Store-agents, promptbooks","Microsoft Learn SC-500 "+K,"Notitie en lab of rondleiding")
 add(M10,"Samenhangend lab: harden een Azure-omgeving met Bicep, Defender for Cloud en Sentinel, en toon het verschil voor en na","Eigen lab "+K,"Documentatie in resultaten/")
-add(M10,"SC-500 oefenexamen 1 en gaten dichten per domein. Controleer eerst welk oefenmateriaal er dan officieel bestaat","Officieel oefenexamen indien beschikbaar, anders een alternatief uit docs/aandachtspunten.md "+K,"Score per domein")
+add(M10,"SC-500 oefenexamen 1 en gaten dichten per domein. 🔔 Bijwerken: meld dit, dan controleer ik welk oefenmateriaal er dan officieel bestaat en vergelijk ik de studiegids met de agenda","Officieel oefenexamen indien beschikbaar, anders een alternatief uit docs/aandachtspunten.md "+K,"Score per domein")
 add(M10,"SC-500 oefenexamen 2 en laatste gaten dichten","Oefenexamen "+K,"Score")
 add(M10,"SC-500 examen (ongeveer 120 minuten)","Pearson VUE (kosten: werkgever betaalt)","Behaald, score")
 add(M10,"Consolidatie en reserve: herkansing of gaten dichten","Eigen keuze "+G,"Werkpunten bijgewerkt")
 
 M11="M11 Capstone en verankering"
-add(M11,"Capstone deel 1: threat model van een realistische applicatie met STRIDE en een risicobeoordeling","Eigen werk "+G,"Threat model in docs/")
+add(M11,"🔔 Bijwerken: meld dit bij mij vóór je begint, dan haal ik de actuele studiegids erbij en vul ik de agenda en de Academy-catalogus aan voor deze module. Capstone deel 1: threat model van een realistische applicatie met STRIDE en een risicobeoordeling","Eigen werk "+G,"Threat model in docs/")
 add(M11,"Capstone deel 2: bouw een beveiligde API met Entra-authenticatie, autorisatiebeleid en managed identity","Eigen werk "+K,"Code in de repo")
 add(M11,"Capstone deel 3: pipeline met SAST, SCA, DAST en IaC-scan rond die API","Eigen werk "+G,"Pipeline groen")
 add(M11,"Capstone deel 4: detectie en monitoring voor je eigen applicatie in Sentinel","Eigen werk "+K,"Detectieregels in resultaten/")
