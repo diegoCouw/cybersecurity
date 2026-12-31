@@ -1,6 +1,6 @@
 # Fase 2: Implementatieplan
 
-**Status:** fase 3 is gebouwd en door jou getest (2026-12-02). Fase 4 is klaar (4.1 t/m 4.6). Fase 5 (Microsoft-certificeringstrajecten) is de volgende stap.
+**Status:** fase 3 en fase 4 zijn klaar (2026-12-31). Het leerplan zelf is op 2026-12-31 herwerkt; zie `docs/leertraject.md`, `docs/exam-mapping.md` en `docs/wijzigingen-herwerking.md`. Fase 5 (certificeringstrajecten in de app) volgt; tot dan is `agenda.md` leidend voor de inhoud van de nieuwe modules.
 
 Uitgangspunt: kleine stappen die elk apart te testen zijn. Het leertraject start **niet** pas als de app klaar is: de agenda en Markdown-bestanden werken vanaf dag 1.
 

@@ -2,8 +2,8 @@
 
 Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps / Cloud Security Engineer (Azure), met Microsoft-certificeringen als ruggengraat.
 
-**Status:** Fase 1 klaar. Fase 3 (MVP) gebouwd en groen in CI; wacht op jouw review en feedback. Fase 4 is bezig: eerste labs en hints zijn klaar (zie hieronder), code-opdrachten en skill tree volgen.
-**Laatst bijgewerkt:** 2026-12-02
+**Status:** De app is klaar tot en met fase 4 (dashboard, catalogus, quizzen, labs, code-opdrachten, skill tree, logging). Het **leerplan is op 2026-12-31 volledig herwerkt** na een audit: 177 sessies over ongeveer 24 maanden, met volledige dekking van de officiële examendoelstellingen.
+**Laatst bijgewerkt:** 2026-12-31
 
 ## Waar staat wat
 
@@ -11,7 +11,12 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 |---|---|
 | `docs/01-analyse-architectuur.md` | Vereisten, architectuurvoorstel, domeinmodel, integratiematrix per platform |
 | `docs/02-implementatieplan.md` | Fase 2 t/m 6 in kleine, testbare stappen |
-| `docs/leertraject.md` | Planning van ±10 maanden bij 5 u/week, per module |
+| `docs/leertraject.md` | De fasen, de volgorde en waarom; planning van ongeveer 24 maanden bij 5 u/week |
+| `docs/exam-mapping.md` | Officiële examendoelstellingen per examen, gekoppeld aan sessies |
+| `docs/labs-en-licenties.md` | Welke testomgeving je wanneer nodig hebt, wat geld kost en welk alternatief er is |
+| `docs/kwaliteitscontrole.md` | Controle van het herwerkte plan en de resterende aandachtspunten |
+| `docs/wijzigingen-herwerking.md` | Wat er is veranderd tegenover het oorspronkelijke plan, en waarom |
+| `docs/audit-leerplan-2026-12-31.md` | De audit die tot de herwerking leidde |
 | `docs/certificeringen.md` | Actuele Microsoft-examens, volgorde, status |
 | `docs/beslissingen/` | Genomen beslissingen (Blazor, .NET 10, SQLite, enz.) |
 | `docs/aandachtspunten.md` | Dingen die we niet mogen vergeten: werkcode, betaalde cursussen, examens inplannen |
@@ -22,6 +27,12 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 | `src/`, `tests/` | Code van de Academy (.NET 10, Blazor) en tests |
 | `.github/workflows/ci.yml` | Bouwt, test en scant op kwetsbare pakketten bij elke push |
 
+## Begin hier
+
+1. Lees `docs/leertraject.md` voor de grote lijn en de onderbouwing van de volgorde.
+2. Lees `docs/labs-en-licenties.md` **voor je aan M4 begint**: daar staat welke testomgeving je nodig hebt en wat geld kost.
+3. Start met S01 in `agenda.md`.
+
 ## Werkwijze
 
 1. Je doet een sessie uit `agenda.md` en vult de datum in.
@@ -31,7 +42,7 @@ Persoonlijk leertraject van .NET developer naar Application Security / DevSecOps
 
 ## Afspraken
 
-De audit van het leerplan (2026-12-31) staat in [docs/audit-leerplan-2026-12-31.md](docs/audit-leerplan-2026-12-31.md). De werkafspraken (onder andere: na elke sessie stelt Claude de vragen via een formulier) staan in [docs/afspraken.md](docs/afspraken.md).
+De werkafspraken (onder andere: na elke sessie stelt Claude de vragen via een formulier) staan in [docs/afspraken.md](docs/afspraken.md).
 
 ## Regels
 

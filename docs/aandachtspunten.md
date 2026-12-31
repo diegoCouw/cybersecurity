@@ -1,39 +1,54 @@
 # Aandachtspunten en signaalmomenten
 
-Dingen die we niet mogen vergeten. In `agenda.md` staat een 🔔 bij de sessies waar een signaal hoort. **Ik controleer dit bestand telkens als je een sessie meldt** en zeg het dan expliciet.
+**Bijgewerkt:** 2026-12-31. In `agenda.md` staat een 🔔 bij de sessies waar een signaal hoort. **Ik controleer dit bestand telkens als je een sessie meldt** en zeg het dan expliciet.
 
 ## 1. Werkcode bekijken (nu: niet doen)
 
 **Besluit:** voorlopig alleen lesmateriaal en simulaties.
 
 **Wanneer het relevant wordt:**
-- Na **S41** (einde module 3): je kunt dan zelf kwetsbaarheden in C# herkennen.
-- Na de **SC-300**: je kunt dan ook identity-configuratie beoordelen.
+- Na **S41** (threat model en codereview aan het einde van module 3): je kunt dan zelf kwetsbaarheden in C# herkennen en een threat model maken.
+- Na **S129** (SC-300): je kunt dan ook identity-configuratie beoordelen.
+- Na **S169** (SC-500): je kunt dan ook de Azure-omgeving beoordelen.
 
 **Hoe het veilig kan, als je het wilt:**
-1. Vraag eerst toestemming aan je werkgever/teamlead.
-2. Begin met **niet-intrusieve dingen**: `dotnet list package --vulnerable`, nagaan welke .NET-versie draait (8 en 9 zijn sinds 2026-11-10 niet meer ondersteund), secrets-scan van een repo waar je schrijfrechten op hebt.
+1. Vraag eerst toestemming aan je werkgever of teamlead.
+2. Begin met **niet-intrusieve dingen**: `dotnet list package --vulnerable`, nagaan welke .NET-versie draait (8 en 9 zijn sinds 2026-11-10 niet meer ondersteund), een secrets-scan van een repo waar je schrijfrechten op hebt.
 3. Breng geen werkcode of klantgegevens naar deze map of naar mij zonder expliciete toestemming. Beschrijf bevindingen algemeen.
 4. Meld bevindingen via de gebruikelijke weg in je team.
 
 ## 2. Betaalde cursussen en resources
 
-**Besluit:** gratis starten. Je werkgever betaalt examens en eventuele resources, dus geld is geen blokkade, maar we gebruiken eerst wat gratis is.
+**Besluit:** gratis starten. Je werkgever betaalt examens en resources, dus geld is geen blokkade, maar we gebruiken eerst wat gratis is.
 
 **Evaluatiemomenten:**
-- **S10 (einde M1):** vragen we of de gratis TryHackMe-laag volstaat. De gratis laag heeft beperkingen (o.a. 1 uur AttackBox per dag volgens de prijzenpagina van TryHackMe). Overweeg dan Premium (prijs verifiëren op tryhackme.com/pricing).
-- **S42 (start Azure-fundament):** vraag je werkgever naar **toegang tot betaalde leerplatformen en oefenexamens** voor Azure (bijv. wat jullie al hebben). Examens als AZ-104 en SC-500 hebben baat bij goede oefenexamens.
-- **Voor SC-500 (S69):** nieuw materiaal verschijnt nog; controleer dan of er officiële of betaalde prep is.
-- **Als je HTB Academy dieper wilt doen:** de plannen zijn betaald en de prijzen zijn op 2026-10-12 gewijzigd. Controleer de actuele prijzen vóór je beslist.
+- **S12 (einde M1):** volstaat de gratis TryHackMe-laag, of is Premium nuttig? Controleer de actuele prijs.
+- **S43 (start M4):** vraag naar een **Visual Studio Professional- of Enterprise-abonnement**. Dat is de goedkoopste route naar een Microsoft 365 E5-testomgeving. Zie `docs/labs-en-licenties.md`.
+- **S58 (start Azure):** spreek af wie de Azure-labkosten draagt en zet een budget met alarm.
+- **S141 (start SC-500):** controleer welk oefenmateriaal er dan officieel bestaat en of je werkgever toegang heeft tot betaalde oefenexamens.
 
-## 3. Examens inplannen
+## 3. Testomgevingen en vervaldata
 
-- Plan het examen pas als je oefenexamens consequent boven ~85% scoren (richtwaarde; slaagscore is 700/1000).
-- Vraag bij je werkgever hoe de voucher werkt vóór je een examen boekt.
-- Controleer de examenpagina op wijzigingen: SC-300 kreeg een update op 2026-10-28.
+- De **Microsoft 365-tenant** moet mee van S43 tot en met S170, ongeveer anderhalf jaar. Noteer de vervaldatum in `werkpunten.md` zodra je hem aanmaakt.
+- Bij een proefabonnement in plaats van een developerabonnement heb je waarschijnlijk **twee keer** een omgeving nodig: één voor M4 en één voor M8. Plan dat bewust.
+- Microsoft verwijdert legacy-developertenants die met een persoonlijk account zijn gemaakt. Bouw er niets op dat je niet kunt heropbouwen; bewaar scripts in plaats van alleen handmatige configuratie.
+- Proefperiodes van Defender-plannen duren ongeveer 30 dagen. Zet die pas aan in het SC-500-blok, niet eerder.
 
-## 4. Later te bekijken
+## 4. Examens inplannen
 
-- SC-200 (security operations) en SC-401 (information security) als extra's.
-- Platformcertificaten (TryHackMe, HTB, PortSwigger BSCP): alleen als je offensieve kant wilt versterken.
-- Entra ID-login en Azure-deployment van de Academy.
+- **Boek op score, niet op sessienummer.** Het examennummer in de agenda is een richtpunt. Plan pas als je oefenexamens consequent **85% of meer** halen, met geen enkel domein onder 70%. De slaagscore is 700/1000.
+- Vraag bij je werkgever hoe de voucher werkt vóór je boekt.
+- Controleer de examenpagina op wijzigingen vlak voor je boekt. **SC-300 wordt op 2027-01-26 bijgewerkt in het Engels**; controleer in S128 welke versie je krijgt.
+- Doe één keer de **exam sandbox** voor je eerste examen, zodat de interface geen verrassing is.
+- Na elk examen staat een reservesessie (S90, S130, S170). Gebruik die voor een herkansing of voor de gaten die het examen blootlegde.
+
+## 5. Hernieuwing
+
+AZ-104, SC-300 en SC-500 verlopen jaarlijks. Het hernieuwingsvenster opent 180 dagen voor de vervaldatum en het assessment is gratis. S176 plant dit in, maar zet de data ook in je eigen agenda: de eerste hernieuwing van AZ-104 valt al rond het einde van dit traject.
+
+## 6. Later te bekijken
+
+- **SC-200** (security operations): na M7 en het Sentinel-deel van M10 heb je daar al een flinke voorsprong.
+- **SC-100** (cybersecurity architect): pas zinvol met meer werkervaring in security.
+- **PortSwigger BSCP**: alleen als je de offensieve kant van web security wilt aantonen.
+- **Entra ID-login en Azure-deployment van de Academy-app zelf**: een mooi capstone-vervolg na S177.
